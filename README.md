@@ -112,7 +112,7 @@ lotus-semarang/
    * **Hidroterapi**: Menampilkan mekanisme daya apung, tekanan air, dan kolam privat 1:1 bersama fisioterapis, serta 4 bidang penanganan (`Muskuloskeletal`, `Rehabilitasi Gerak`, `Tumbuh Kembang Anak` dengan foto resmi `1669852014391.jpg`, `Kehamilan`).
    * **Fisioterapi**: Menampilkan asesmen fisik, latihan gerak, dan pendekatan individual, serta 4 bidang penanganan (`Muskuloskeletal`, `Rehabilitasi Pascaoperasi`, `Ibu Hamil & Tumbuh Kembang Anak`, `Koreksi Postur`). Foto hero sekunder diperbarui ke `1669852561694.jpg`.
    * **Swim Course**: Eyebrow `Program Aktivitas`, judul `Swim Course - Renang untuk Memulai, Berkembang, dan Tetap Aktif`, callout `Sehat Bukan Sekadar Pulih`, dan 4 tujuan latihan tanpa foto. Foto hero sekunder diperbarui dengan `swim_anak.jpg`.
-   * **Tim & Galeri**: Foto profil `Mei` (`meiryana(akupunktur).jpg`) dan `Dicky` (`dicky(instruktur).jpg`) telah aktif. Galeri foto dilengkapi dengan `kolam.jpg`, `1669871798393.jpg`, dan `swim_anak.jpg`.
+   * **Tim & Galeri**: Foto profil `Dicky` (`dicky(instruktur).jpg`) telah aktif. Galeri foto dilengkapi dengan `kolam.jpg`, `1669871798393.jpg`, dan `swim_anak.jpg`.
 
 4. **Status Foto Menunggu Klien:**
    * Homepage: Foto Tim Esti (instruktur)
