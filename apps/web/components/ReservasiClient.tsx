@@ -121,7 +121,7 @@ export function ReservasiClient() {
   const handleStep3Next = () => {
     const found: FieldErrors = {
       nama: formData.nama.trim() ? undefined : t("bookingFlow.errName"),
-      usia: /^\d{1,3}$/.test(formData.usia.trim()) ? undefined : t("bookingFlow.errAge"),
+      usia: /\d/.test(formData.usia) && formData.usia.trim().length <= 20 ? undefined : t("bookingFlow.errAge"),
       keluhan: formData.keluhan.trim() ? undefined : t("bookingFlow.errComplaint"),
     };
     if (validate(found, ["nama", "usia", "keluhan"])) nextStep();
@@ -161,12 +161,15 @@ ${t("bookingFlow.waMessage.outro")}`;
     "aria-invalid": !!errors[key],
     "aria-describedby": [hintId, errors[key] ? `booking-${key}-error` : undefined].filter(Boolean).join(" ") || undefined,
   });
-  const ErrorText = ({ field }: { field: keyof FieldErrors }) =>
+  // A plain function (not a component) so the <p role="alert"> keeps its identity
+  // across renders and screen readers announce an error once, not on every keystroke.
+  const errorText = (field: keyof FieldErrors) =>
     errors[field] ? (
       <p id={`booking-${field}-error`} role="alert" className={errorCls}>
         {errors[field]}
       </p>
     ) : null;
+  const clearError = (field: keyof FieldErrors) => setErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev));
 
   const stepMotion = {
     initial: { opacity: 0, x: 20 },
@@ -279,7 +282,7 @@ ${t("bookingFlow.waMessage.outro")}`;
                         className={`${inputCls} ${errors.hari ? "border-red-700" : "border-espresso/15"}`}
                         {...fieldA11y("hari", "booking-hari-hint")}
                       />
-                      <ErrorText field="hari" />
+                      {errorText("hari")}
                       <span id="booking-hari-hint" className="font-sans text-sm text-espresso/75">
                         {t("bookingFlow.step2Notice")}
                       </span>
@@ -316,7 +319,7 @@ ${t("bookingFlow.waMessage.outro")}`;
                           </label>
                         ))}
                       </div>
-                      <ErrorText field="jam" />
+                      {errorText("jam")}
                     </div>
                   </div>
 
@@ -348,11 +351,14 @@ ${t("bookingFlow.waMessage.outro")}`;
                         autoComplete="name"
                         placeholder={t("bookingFlow.step3PlaceholderName")}
                         value={formData.nama}
-                        onChange={(e) => setFormData((prev) => ({ ...prev, nama: e.target.value }))}
+                        onChange={(e) => {
+                          setFormData((prev) => ({ ...prev, nama: e.target.value }));
+                          clearError("nama");
+                        }}
                         className={`${inputCls} ${errors.nama ? "border-red-700" : "border-espresso/15"}`}
                         {...fieldA11y("nama")}
                       />
-                      <ErrorText field="nama" />
+                      {errorText("nama")}
                     </div>
 
                     <div className="grid sm:grid-cols-2 gap-5">
@@ -383,16 +389,20 @@ ${t("bookingFlow.waMessage.outro")}`;
                         </label>
                         <input
                           type="text"
-                          inputMode="numeric"
-                          pattern="[0-9]*"
-                          maxLength={3}
+                          maxLength={20}
                           placeholder={t("bookingFlow.step3PlaceholderAge")}
                           value={formData.usia}
-                          onChange={(e) => setFormData((prev) => ({ ...prev, usia: e.target.value }))}
+                          onChange={(e) => {
+                            setFormData((prev) => ({ ...prev, usia: e.target.value }));
+                            clearError("usia");
+                          }}
                           className={`${inputCls} ${errors.usia ? "border-red-700" : "border-espresso/15"}`}
-                          {...fieldA11y("usia")}
+                          {...fieldA11y("usia", "booking-usia-hint")}
                         />
-                        <ErrorText field="usia" />
+                        {errorText("usia")}
+                        <span id="booking-usia-hint" className="font-sans text-sm text-espresso/75">
+                          {t("bookingFlow.ageHint")}
+                        </span>
                       </div>
                     </div>
 
@@ -404,11 +414,14 @@ ${t("bookingFlow.waMessage.outro")}`;
                         rows={3}
                         placeholder={t("bookingFlow.step3PlaceholderComplaint")}
                         value={formData.keluhan}
-                        onChange={(e) => setFormData((prev) => ({ ...prev, keluhan: e.target.value }))}
+                        onChange={(e) => {
+                          setFormData((prev) => ({ ...prev, keluhan: e.target.value }));
+                          clearError("keluhan");
+                        }}
                         className={`${inputCls} resize-none ${errors.keluhan ? "border-red-700" : "border-espresso/15"}`}
                         {...fieldA11y("keluhan")}
                       />
-                      <ErrorText field="keluhan" />
+                      {errorText("keluhan")}
                     </div>
 
                     <div className="flex flex-col gap-1.5">

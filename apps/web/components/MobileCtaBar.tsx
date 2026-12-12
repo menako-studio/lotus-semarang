@@ -20,7 +20,7 @@ export function MobileCtaBar() {
     <nav
       aria-label={t("a11y.quickActions")}
       data-mobile-cta
-      className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-espresso/10 bg-white/95 backdrop-blur-md px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
+      className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-espresso/10 bg-white/95 backdrop-blur-md px-4 pt-3 pb-3"
     >
       <div className="flex gap-3">
         {!onBookingPage && (

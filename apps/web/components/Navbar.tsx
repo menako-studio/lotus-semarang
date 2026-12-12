@@ -14,6 +14,8 @@ export function Navbar() {
   const [isLayananOpen, setIsLayananOpen] = useState(false);
   const { language, setLanguage, t } = useLanguage();
   const layananButtonRef = useRef<HTMLButtonElement>(null);
+  const lastPointer = useRef<string>("mouse");
+  const hoverOpened = useRef(false);
 
   const layananItems = [
     { label: t("services.akupunktur.name"), href: "/layanan/akupunktur" },
@@ -33,7 +35,9 @@ export function Navbar() {
     trackEvent("change_language", { language: newLang });
   };
 
-  const LanguageSelector = () => (
+  // Plain JSX, not a component: a component defined here would remount (and drop
+  // keyboard focus) on every Navbar re-render, e.g. when the language changes.
+  const languageSelector = (
     <div role="group" aria-label={t("a11y.language")} className="flex items-center bg-espresso/5 rounded-full p-0.5 border border-espresso/10">
       <button
         type="button"
@@ -103,8 +107,18 @@ export function Navbar() {
             {/* Layanan Dropdown: hover for mouse, click/Enter/Space for everyone, Esc to close */}
             <div
               className="relative"
-              onMouseEnter={() => setIsLayananOpen(true)}
-              onMouseLeave={() => setIsLayananOpen(false)}
+              // Hover is for real mice only: touch devices fire synthetic mouse events
+              // right after a tap, which used to close the menu again immediately.
+              onPointerEnter={(e) => {
+                if (e.pointerType !== "mouse") return;
+                hoverOpened.current = true;
+                setIsLayananOpen(true);
+              }}
+              onPointerLeave={(e) => {
+                if (e.pointerType !== "mouse") return;
+                hoverOpened.current = false;
+                setIsLayananOpen(false);
+              }}
               onBlur={(e) => {
                 if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsLayananOpen(false);
               }}
@@ -120,8 +134,17 @@ export function Navbar() {
                 type="button"
                 aria-expanded={isLayananOpen}
                 aria-controls="layanan-menu"
-                // Keyboard activation (detail 0) toggles; a mouse click keeps the hover-opened menu open.
-                onClick={(e) => setIsLayananOpen((open) => (e.detail === 0 ? !open : true))}
+                onPointerDown={(e) => {
+                  lastPointer.current = e.pointerType;
+                }}
+                onClick={(e) => {
+                  const keyboard = e.detail === 0;
+                  if (!keyboard && lastPointer.current === "mouse") return setIsLayananOpen(true); // already opened by hover
+                  // Keyboard right after hovering keeps it open; otherwise toggle.
+                  const keepOpen = keyboard && hoverOpened.current; // read now: the updater below runs later
+                  hoverOpened.current = false;
+                  setIsLayananOpen((open) => (keepOpen ? true : !open));
+                }}
                 className="flex items-center gap-1 font-sans text-sm font-semibold text-espresso/85 hover:text-blush-deep py-2 transition-colors duration-200"
               >
                 {t("navbar.layanan")} <ChevronDown aria-hidden="true" size={14} className={`transition-transform duration-200 ${isLayananOpen ? "rotate-180 text-blush-deep" : ""}`} />
@@ -155,7 +178,7 @@ export function Navbar() {
 
           {/* CTA + Language Selector + Mobile Toggle */}
           <div className="flex items-center gap-3">
-            <LanguageSelector />
+            {languageSelector}
             <a
               href="/reservasi"
               onClick={() => trackEvent("click_cta", { cta_name: "Navbar Reservasi", cta_location: "header" })}

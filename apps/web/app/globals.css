@@ -286,3 +286,8 @@
     animation: enter 0.2s var(--ease-luxury) both;
   }
 }
+
+/* Keep the layout from shifting when a modal locks page scroll. */
+html {
+  scrollbar-gutter: stable;
+}

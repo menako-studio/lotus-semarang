@@ -29,7 +29,7 @@ export function ContactSection() {
     e.preventDefault();
     const next: typeof errors = {};
     if (!form.nama.trim()) next.nama = t("contact.errName");
-    if (!/^\d{1,3}$/.test(form.usia.trim())) next.usia = t("contact.errAge");
+    if (!/\d/.test(form.usia) || form.usia.trim().length > 20) next.usia = t("contact.errAge");
     setErrors(next);
     if (next.nama) return namaRef.current?.focus();
     if (next.usia) return usiaRef.current?.focus();
@@ -101,7 +101,7 @@ export function ContactSection() {
                     value={form.nama}
                     onChange={handleChange}
                     placeholder={t("contact.namePlaceholder")}
-                    className={`w-full px-4 py-3 rounded-xl border bg-white font-sans text-base text-forest placeholder:text-forest/80 focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition ${errors.nama ? "border-red-700" : "border-sage/40"}`}
+                    className={`w-full px-4 py-3 rounded-xl border bg-white font-sans text-base text-forest placeholder:text-forest/60 focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition ${errors.nama ? "border-red-700" : "border-sage/40"}`}
                   />
                   {errors.nama && (
                     <p id="contact-nama-error" className="mt-1.5 font-sans text-sm text-red-700">{errors.nama}</p>
@@ -142,19 +142,18 @@ export function ContactSection() {
                     <input
                       ref={usiaRef}
                       type="text"
-                      inputMode="numeric"
-                      pattern="[0-9]*"
-                      maxLength={3}
+                      maxLength={20}
                       id="contact-usia"
                       name="usia"
                       required
                       aria-invalid={!!errors.usia}
-                      aria-describedby={errors.usia ? "contact-usia-error" : undefined}
+                      aria-describedby={["contact-usia-hint", errors.usia ? "contact-usia-error" : ""].filter(Boolean).join(" ")}
                       value={form.usia}
                       onChange={handleChange}
                       placeholder={t("contact.agePlaceholder")}
-                      className={`w-full px-4 py-3 rounded-xl border bg-white font-sans text-base text-forest placeholder:text-forest/80 focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition ${errors.usia ? "border-red-700" : "border-sage/40"}`}
+                      className={`w-full px-4 py-3 rounded-xl border bg-white font-sans text-base text-forest placeholder:text-forest/60 focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition ${errors.usia ? "border-red-700" : "border-sage/40"}`}
                     />
+                    <p id="contact-usia-hint" className="mt-1.5 font-sans text-sm text-forest/80">{t("contact.ageHint")}</p>
                     {errors.usia && (
                       <p id="contact-usia-error" className="mt-1.5 font-sans text-sm text-red-700">{errors.usia}</p>
                     )}
@@ -173,7 +172,7 @@ export function ContactSection() {
                     value={form.pesan}
                     onChange={handleChange}
                     placeholder={t("contact.msgPlaceholder")}
-                    className="w-full px-4 py-3 rounded-xl border bg-white font-sans text-base text-forest placeholder:text-forest/80 focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition border-sage/40 resize-none"
+                    className="w-full px-4 py-3 rounded-xl border bg-white font-sans text-base text-forest placeholder:text-forest/60 focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition border-sage/40 resize-none"
                   />
                 </div>
 

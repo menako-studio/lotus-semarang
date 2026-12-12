@@ -22,12 +22,20 @@ interface ModalProps {
  */
 export function Modal({ open, onClose, labelledBy, label, className = "", children }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const pressedOnBackdrop = useRef(false);
 
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
+    if (open && !dialog.open) {
+      // Browsers without <dialog> support (Safari < 15.4) get a plain open dialog.
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+    }
+    if (!open && dialog.open) {
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    }
     if (!open) return;
     const root = document.documentElement;
     const previous = root.style.overflow;
@@ -36,9 +44,6 @@ export function Modal({ open, onClose, labelledBy, label, className = "", childr
       root.style.overflow = previous;
     };
   }, [open]);
-
-  // Close the native dialog if the component unmounts while open.
-  useEffect(() => () => ref.current?.close(), []);
 
   return (
     <dialog
@@ -49,9 +54,14 @@ export function Modal({ open, onClose, labelledBy, label, className = "", childr
         e.preventDefault();
         onClose();
       }}
+      onMouseDown={(e) => {
+        pressedOnBackdrop.current = e.target === e.currentTarget;
+      }}
       onClick={(e) => {
-        // A click on the dialog box itself (not its content) is a backdrop click.
-        if (e.target === e.currentTarget) onClose();
+        // Backdrop click = press AND release on the dialog box itself; dragging a
+        // text selection out of the content must not close it.
+        if (e.target === e.currentTarget && pressedOnBackdrop.current) onClose();
+        pressedOnBackdrop.current = false;
       }}
       className={`modal ${className}`}
     >

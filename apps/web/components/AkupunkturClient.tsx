@@ -259,7 +259,7 @@ export function AkupunkturClient() {
                     <h3 className="text-xl font-black leading-tight font-display text-espresso lg:text-2xl">
                       {app.title}
                     </h3>
-                    <p className="font-sans text-xs leading-relaxed text-espresso/75 lg:text-sm">
+                    <p className="font-sans text-sm leading-relaxed text-espresso/75">
                       {app.desc}
                     </p>
                   </div>

@@ -71,7 +71,7 @@ export function SearchableFaq() {
             placeholder={t("faq.searchPlaceholder")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-white px-6 py-4.5 pl-12 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-blush text-espresso placeholder:text-espresso/75"
+            className="w-full bg-white px-6 py-4.5 pl-12 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-blush text-espresso placeholder:text-espresso/60"
           />
           <Search size={18} aria-hidden="true" className="absolute left-4.5 top-1/2 -translate-y-1/2 text-espresso/75" />
         </motion.div>

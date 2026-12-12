@@ -1,11 +1,15 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { MapPin, Phone, Instagram, Clock, Facebook } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { trackDirectContact, trackWhatsAppLead } from "@/lib/analytics";
 
 export function Footer() {
   const { t } = useLanguage();
+  // Static pages are prerendered at build time; refresh the year in the browser.
+  const [year, setYear] = useState(new Date().getFullYear());
+  useEffect(() => setYear(new Date().getFullYear()), []);
 
   const navLinks = [
     { label: t("services.akupunktur.name"),  href: "/layanan/akupunktur" },
@@ -148,8 +152,8 @@ export function Footer() {
 
           {/* Bottom bar */}
           <div className="border-t border-cream/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span className="font-sans text-cream/70 text-xs" suppressHydrationWarning>
-              © {new Date().getFullYear()} {t("footer.rights")}
+            <span className="font-sans text-cream/70 text-xs">
+              © {year} {t("footer.rights")}
             </span>
             <span className="font-sans text-cream/70 text-xs">
               Made with ❤ in Semarang
