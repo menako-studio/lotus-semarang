@@ -9,7 +9,7 @@ import { useLanguage } from "@/components/LanguageContext";
 interface GalleryPhoto {
   src: string;
   alt: string;
-  category: "fasilitas" | "akupunktur" | "hidroterapi" | "fisioterapi" | "swim";
+  category: "fasilitas" | "tim" | "akupunktur" | "hidroterapi" | "fisioterapi" | "swim";
   title: string;
 }
 
@@ -29,9 +29,9 @@ const allPhotos: GalleryPhoto[] = [
   },
   {
     src: "/images/memoria.jpg",
-    alt: "Sudut Fasilitas & Ruang Tunggu Nyaman",
-    category: "fasilitas",
-    title: "Fasilitas & Area Tunggu",
+    alt: "Tim terapis dan staf Lotus Semarang berseragam biru berfoto bersama",
+    category: "tim",
+    title: "Tim Lotus Semarang",
   },
 
   // Akupunktur
@@ -150,6 +150,7 @@ export function GallerySection() {
   const categories = [
     { id: "semua", label: language === "en" ? "All Photos" : "Semua" },
     { id: "fasilitas", label: language === "en" ? "Facilities" : "Fasilitas" },
+    { id: "tim", label: language === "en" ? "Our Team" : "Tim" },
     { id: "akupunktur", label: language === "en" ? "Acupuncture" : "Akupunktur" },
     { id: "hidroterapi", label: language === "en" ? "Hydrotherapy" : "Hidroterapi" },
     { id: "fisioterapi", label: language === "en" ? "Physiotherapy" : "Fisioterapi" },

@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { ChevronRight, ChevronLeft, CheckCircle2, Send } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { trackBookingStep, trackWhatsAppLead, trackServiceClick } from "@/lib/analytics";
+import { OPENING_HOURS } from "@/lib/seo";
 
 export function ReservasiClient() {
   const { t, language } = useLanguage();
@@ -27,28 +28,31 @@ export function ReservasiClient() {
     { id: "swim-course", label: "Swim Course", emoji: "🏊", color: "border-sand/40 hover:bg-sand-soft/60" },
   ];
 
-  const jamList = [
-    "08.00", "09.00", "10.00", "11.00", "12.00", "13.00", "14.00", "15.00", "16.00"
-  ];
+  // Hourly slots from opening time up to the last full hour before closing.
+  const jamList = Array.from(
+    { length: parseInt(OPENING_HOURS.closes) - parseInt(OPENING_HOURS.opens) },
+    (_, i) => `${String(parseInt(OPENING_HOURS.opens) + i).padStart(2, "0")}.00`
+  );
 
-  const nextStep = () => {
-    setStep((prev) => {
-      const next = Math.min(prev + 1, 4);
-      const stepNames = ["Pilih Layanan", "Pilih Jadwal", "Data Pasien", "Konfirmasi WhatsApp"];
-      trackBookingStep(next, stepNames[next - 1] || `Step ${next}`, formData.layanan);
-      return next;
-    });
+  const stepNames = ["Pilih Layanan", "Pilih Jadwal", "Data Pasien", "Konfirmasi WhatsApp"];
+
+  // `service` is passed explicitly when the step change happens in the same
+  // click that sets it; otherwise state still holds the previous value.
+  const nextStep = (service: string = formData.layanan) => {
+    const next = Math.min(step + 1, 4);
+    trackBookingStep(next, stepNames[next - 1] || `Step ${next}`, service);
+    setStep(next);
   };
 
   const prevStep = () => setStep((prev) => Math.max(prev - 1, 1));
 
   const handleSelectLayanan = (id: string) => {
-    setFormData({ ...formData, layanan: id });
+    setFormData((prev) => ({ ...prev, layanan: id }));
     const selected = layananList.find(l => l.id === id);
     if (selected) {
       trackServiceClick(id, selected.label, "reservasi_wizard");
     }
-    nextStep();
+    nextStep(id);
   };
 
   const handleSelectJam = (jam: string) => {
@@ -91,12 +95,7 @@ ${t("bookingFlow.waMessage.outro")}`;
         <div className="container-wellness max-w-3xl">
           
           {/* Header */}
-          <motion.div
-            className="text-center mb-12"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
+          <div className="enter text-center mb-12">
             <span className="tag-pill bg-blush/20 text-blush-deep font-bold text-xs uppercase tracking-wider mb-4 inline-block border border-blush/20">
               {t("bookingFlow.tag")}
             </span>
@@ -106,7 +105,7 @@ ${t("bookingFlow.waMessage.outro")}`;
             <p className="font-sans text-espresso/60 text-sm">
               {t("bookingFlow.subtitle")}
             </p>
-          </motion.div>
+          </div>
 
           {/* Stepper Progress */}
           <div className="flex justify-between items-center mb-10 relative">
@@ -135,7 +134,8 @@ ${t("bookingFlow.waMessage.outro")}`;
 
           {/* Wizard Card */}
           <div className="bg-white border border-espresso/5 rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-8 lg:p-12 shadow-warm-lg overflow-hidden">
-            <AnimatePresence mode="wait">
+            {/* initial={false}: step 1 is in the server HTML at full opacity; only step changes animate. */}
+            <AnimatePresence mode="wait" initial={false}>
               {/* STEP 1: PILIH LAYANAN */}
               {step === 1 && (
                 <motion.div
@@ -234,7 +234,7 @@ ${t("bookingFlow.waMessage.outro")}`;
                     </button>
                     <button
                       disabled={!formData.hari || !formData.jam}
-                      onClick={nextStep}
+                      onClick={() => nextStep()}
                       className="btn-pill-dark px-6 py-2.5 text-xs font-bold disabled:opacity-50 disabled:pointer-events-none"
                     >
                       {t("bookingFlow.next")} <ChevronRight size={16} className="inline ml-1" />
@@ -307,7 +307,7 @@ ${t("bookingFlow.waMessage.outro")}`;
                     </button>
                     <button
                       disabled={!formData.nama || !formData.keluhan}
-                      onClick={nextStep}
+                      onClick={() => nextStep()}
                       className="btn-pill-dark px-6 py-2.5 text-xs font-bold disabled:opacity-50 disabled:pointer-events-none"
                     >
                       {t("bookingFlow.next")} <ChevronRight size={16} className="inline ml-1" />

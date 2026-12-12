@@ -9,12 +9,12 @@ export function ReviewsSection() {
   const reviewsList = t("reviews.list") || [];
 
   const categoryBadgeColors: Record<string, string> = {
-    Akupunktur: "bg-akupunktur-soft text-lotus-deep border-akupunktur/30",
-    Hidroterapi: "bg-hidro-soft text-hydro-deep border-hidro/30",
+    Akupunktur: "bg-blush-soft text-lotus-deep border-blush/30",
+    Hidroterapi: "bg-hydro-soft text-hydro-deep border-hydro/30",
     "Akupunktur & Hidroterapi": "bg-blush-soft text-blush-deep border-blush/20",
     "Akupunktur & Hydrotherapy": "bg-blush-soft text-blush-deep border-blush/20",
-    Acupuncture: "bg-akupunktur-soft text-lotus-deep border-akupunktur/30",
-    Hydrotherapy: "bg-hidro-soft text-hydro-deep border-hidro/30",
+    Acupuncture: "bg-blush-soft text-lotus-deep border-blush/30",
+    Hydrotherapy: "bg-hydro-soft text-hydro-deep border-hydro/30",
   };
 
   return (
@@ -49,7 +49,7 @@ export function ReviewsSection() {
             return (
               <motion.div
                 key={idx}
-                className={`bg-white rounded-[2rem] p-7 md:p-8 border border-espresso/6 shadow-warm hover:shadow-warm-lg transition-all duration-300 flex flex-col justify-between ${
+                className={`bg-white rounded-[2rem] p-7 md:p-8 border border-espresso/5 shadow-warm hover:shadow-warm-lg transition-all duration-300 flex flex-col justify-between ${
                   idx === 0 ? "lg:col-span-2" : idx === 3 ? "lg:col-span-2" : ""
                 }`}
                 initial={{ opacity: 0, y: 24 }}
@@ -76,7 +76,7 @@ export function ReviewsSection() {
 
                 {/* Author Info */}
                 <div className="pt-4 border-t border-espresso/5 flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-full bg-sand-soft flex items-center justify-center font-display font-black text-espresso/80 text-sm border border-espresso/8 shadow-sm">
+                  <div className="w-10 h-10 rounded-full bg-sand-soft flex items-center justify-center font-display font-black text-espresso/80 text-sm border border-espresso/10 shadow-sm">
                     {review.name.charAt(0)}
                   </div>
                   <div>

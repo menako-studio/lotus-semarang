@@ -1,3 +1,14 @@
 {
-  "extends": "next/core-web-vitals"
+  "extends": ["next/core-web-vitals"],
+  "plugins": ["tailwindcss"],
+  "settings": {
+    "tailwindcss": {
+      "config": "tailwind.config.js",
+      "cssFiles": ["app/**/*.css"],
+      "callees": ["cn", "clsx"]
+    }
+  },
+  "rules": {
+    "tailwindcss/no-custom-classname": ["error", { "whitelist": ["lucide", "group"] }]
+  }
 }

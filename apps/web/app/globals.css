@@ -166,6 +166,60 @@
   }
 }
 
+/* ─── Entrance ───────────────────────────────────────────────────────────────
+ * Page-load entrance for above-the-fold content. Pure CSS, so it runs at first
+ * paint instead of waiting for hydration. Stagger with `[--enter-delay:150ms]`.
+ * ──────────────────────────────────────────────────────────────────────────── */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter 0.7s var(--ease-luxury) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+}
+
+/* FAQ answer: short reveal when a <details> item opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item[open] .faq-answer {
+    animation: enter 0.35s var(--ease-luxury) both;
+    --enter-delay: 0ms;
+  }
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Utilities ───────────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Horizontal scrollers (reels on mobile, gallery filter tabs) stay scrollable
+   * by touch and trackpad without a visible scrollbar. */
+  .scrollbar-hide {
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* ─── Marquee ─────────────────────────────────────────────────────────────── */
 .marquee-track {
   display: flex;

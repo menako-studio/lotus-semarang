@@ -3,33 +3,47 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, X, Heart, Instagram, ArrowRight } from "lucide-react";
+import { Play, X, Instagram, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { trackReelView } from "@/lib/analytics";
+import { INSTAGRAM_URL } from "@/lib/seo";
 
 interface ReelItem {
   id: string;
   title: string;
   category: string;
-  likes: string;
   thumbnail: string;
 }
+
+/* YouTube IDs, in the same order as `reels.list` in lib/translations.ts.
+ * `null` hides that reel: "Proses Renang Anak" is waiting for its real video ID
+ * (it used to repeat the first video). */
+const REEL_VIDEO_IDS: (string | null)[] = ["azv-Y1Or_Ps", "DqXYDhLji4Y", "VtuUAN56IfI", null];
+
+/* Literal class names so Tailwind generates them. */
+const GRID_BY_COUNT: Record<number, string> = {
+  1: "md:grid-cols-1 max-w-xs",
+  2: "md:grid-cols-2 max-w-2xl",
+  3: "md:grid-cols-3 max-w-4xl",
+  4: "md:grid-cols-2 lg:grid-cols-4 max-w-6xl",
+};
 
 export function ReelsShowcase() {
   const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
   const { t, language } = useLanguage();
 
   const reelsList = t("reels.list") || [];
-  const videoIds = ["azv-Y1Or_Ps", "DqXYDhLji4Y", "VtuUAN56IfI", "azv-Y1Or_Ps"];
-  const likesList = ["1.2k", "945", "1.5k", "1.1k"];
 
-  const reels: ReelItem[] = videoIds.map((id, index) => ({
-    id,
-    title: reelsList[index]?.title || "",
-    category: reelsList[index]?.category || "",
-    likes: likesList[index] || "0",
-    thumbnail: `https://img.youtube.com/vi/${id}/hqdefault.jpg`,
-  }));
+  const reels: ReelItem[] = REEL_VIDEO_IDS.flatMap((id, index) =>
+    id
+      ? [{
+          id,
+          title: reelsList[index]?.title || "",
+          category: reelsList[index]?.category || "",
+          thumbnail: `https://img.youtube.com/vi/${id}/hqdefault.jpg`,
+        }]
+      : []
+  );
 
   return (
     <section className="bg-white border-b section-pad border-espresso/5">
@@ -55,10 +69,10 @@ export function ReelsShowcase() {
         </motion.div>
 
         {/* 4 Reels Responsive Grid */}
-        <div className="flex overflow-x-auto gap-5 pb-6 scrollbar-hide snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-4 md:pb-0 md:gap-6 max-w-6xl mx-auto justify-center md:overflow-visible">
+        <div className={`flex overflow-x-auto gap-5 pb-6 scrollbar-hide snap-x snap-mandatory md:grid md:pb-0 md:gap-6 mx-auto md:overflow-visible ${GRID_BY_COUNT[reels.length] ?? GRID_BY_COUNT[4]}`}>
           {reels.map((reel, idx) => (
             <motion.div
-              key={`${reel.id}-${idx}`}
+              key={reel.id}
               onClick={() => {
                 setActiveVideoId(reel.id);
                 trackReelView(reel.id, reel.title);
@@ -81,12 +95,6 @@ export function ReelsShowcase() {
                   quality={80}
                 />
                 <div className="absolute inset-0 z-10 bg-gradient-to-t to-transparent from-espresso/90 via-espresso/30" />
-              </div>
-
-              {/* Heart Badge */}
-              <div className="absolute top-4 right-4 z-20 bg-white/20 backdrop-blur-md rounded-full px-3 py-1 flex items-center gap-1.5 text-white font-sans text-xs border border-white/20 shadow-sm">
-                <Heart size={12} className="fill-white" />
-                <span>{reel.likes}</span>
               </div>
 
               {/* Play Button Overlay */}
@@ -112,7 +120,7 @@ export function ReelsShowcase() {
         {/* [Lihat Reels Lainnya] CTA to Instagram */}
         <div className="text-center mt-10">
           <a
-            href="https://www.instagram.com/lotus_semarang/"
+            href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-pill-outline inline-flex items-center gap-2.5 px-8 py-3.5 text-sm font-bold shadow-warm hover:scale-105 transition-all"

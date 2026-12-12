@@ -126,7 +126,7 @@ export function Navbar() {
             </div>
 
             <Link
-              href="#kontak"
+              href="/#kontak"
               className="font-sans text-sm font-semibold text-espresso/85 hover:text-blush transition-colors duration-200 relative group"
             >
               {t("navbar.kontak")}
@@ -193,7 +193,7 @@ export function Navbar() {
               <div className="h-px bg-espresso/5 my-1" />
 
               <Link
-                href="#kontak"
+                href="/#kontak"
                 onClick={() => setIsOpen(false)}
                 className="font-display text-2xl font-bold text-espresso hover:text-blush transition-colors"
               >

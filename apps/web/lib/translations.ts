@@ -1,3 +1,9 @@
+import { OPENING_HOURS } from "./seo";
+
+/* Opening hours come from lib/seo.ts so the page text and the JSON-LD can't drift apart. */
+const OPEN_ID = `${OPENING_HOURS.opens.replace(":", ".")} – ${OPENING_HOURS.closes.replace(":", ".")}`;
+const OPEN_EN = `${OPENING_HOURS.opens} – ${OPENING_HOURS.closes}`;
+
 export const translations: Record<string, any> = {
   id: {
     navbar: {
@@ -181,7 +187,7 @@ export const translations: Record<string, any> = {
       ctaBtn: "🌸 Reservasi Jadwal Terapi",
       desc: "Tempat perawatan kesehatan yang terasa seperti rumah sendiri — hangat, privat, dan selalu menyambut kamu apa adanya.",
       opsHours: "Jam Operasional",
-      mondaySaturday: "Senin – Sabtu: 08.00 – 17.00",
+      mondaySaturday: `Senin – Sabtu: ${OPEN_ID}`,
       sundayClosed: "Minggu: Libur (Tutup)",
       servicesHeader: "Layanan",
       contactHeader: "Hubungi Kami",
@@ -261,7 +267,7 @@ export const translations: Record<string, any> = {
       addressLabel: "Alamat",
       addressVal: "Jl. Pamularsih No. 90/100, Gisikdrono, Semarang Barat, Semarang 50149",
       opsLabel: "Jam Operasional",
-      opsVal: "Senin – Sabtu: 08.00 – 17.00 WIB\nMinggu: Tutup",
+      opsVal: `Senin – Sabtu: ${OPEN_ID} WIB\nMinggu: Tutup`,
       waLabel: "WhatsApp",
       igLabel: "Instagram",
       chatDirect: "Chat WhatsApp Sekarang 💬",
@@ -416,7 +422,7 @@ export const translations: Record<string, any> = {
       step2Title: "Kapan Anda ingin berkunjung?",
       step2LabelDay: "Pilih Hari Kunjungan",
       step2LabelTime: "Pilih Waktu (WIB)",
-      step2Notice: "*Jam operasional: Senin – Sabtu: 08.00 – 17.00 (Minggu Libur).",
+      step2Notice: `*Jam operasional: Senin – Sabtu: ${OPEN_ID} (Minggu Libur).`,
       step3Title: "Detail Informasi Pasien",
       step3LabelName: "Nama Lengkap Pasien",
       step3PlaceholderName: "Masukkan nama lengkap Anda",
@@ -631,7 +637,7 @@ export const translations: Record<string, any> = {
       ctaBtn: "🌸 Book Therapy Appointment",
       desc: "A healthcare treatment space that feels like home — warm, private, and always welcoming you as you are.",
       opsHours: "Opening Hours",
-      mondaySaturday: "Monday – Saturday: 08:00 – 17:00",
+      mondaySaturday: `Monday – Saturday: ${OPEN_EN}`,
       sundayClosed: "Sunday: Closed",
       servicesHeader: "Services",
       contactHeader: "Contact Us",
@@ -711,7 +717,7 @@ export const translations: Record<string, any> = {
       addressLabel: "Address",
       addressVal: "Jl. Pamularsih No. 90/100, Gisikdrono, West Semarang, Semarang 50149",
       opsLabel: "Operating Hours",
-      opsVal: "Monday – Saturday: 08:00 – 17:00 WIB\nSunday: Closed",
+      opsVal: `Monday – Saturday: ${OPEN_EN} WIB\nSunday: Closed`,
       waLabel: "WhatsApp",
       igLabel: "Instagram",
       chatDirect: "Chat on WhatsApp Now 💬",
@@ -866,7 +872,7 @@ export const translations: Record<string, any> = {
       step2Title: "When would you like to visit?",
       step2LabelDay: "Select Date of Visit",
       step2LabelTime: "Select Time (GMT+7)",
-      step2Notice: "*Operating hours: Monday – Saturday: 08:00 – 17:00 (Sunday Closed).",
+      step2Notice: `*Operating hours: Monday – Saturday: ${OPEN_EN} (Sunday Closed).`,
       step3Title: "Patient Information Details",
       step3LabelName: "Patient's Full Name",
       step3PlaceholderName: "Enter your full name",

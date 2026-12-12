@@ -107,17 +107,12 @@ export function HidroterapiClient() {
           <div className="grid gap-12 items-center lg:grid-cols-12 lg:gap-16">
             
             {/* Left Content */}
-            <motion.div
-              className="flex flex-col gap-6 lg:col-span-6"
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            >
+            <div className="enter flex flex-col gap-6 lg:col-span-6">
               <div>
                 <span className="inline-block mb-4 text-xs font-bold tracking-wider uppercase border tag-pill bg-hydro-soft text-hydro-deep border-hydro/30">
                   {language === "id" ? "Layanan Terapi" : "Therapy Service"}
                 </span>
-                <h1 className="font-display font-black text-espresso text-5xl lg:text-7.5xl leading-[1.05] tracking-tight">
+                <h1 className="font-display font-black text-espresso text-5xl lg:text-display-lg leading-[1.05] tracking-tight">
                   Hidroterapi
                   <span className="block mt-2 text-3xl lg:text-5xl text-blush">
                     {language === "id" ? "di Semarang" : "in Semarang"}
@@ -148,15 +143,10 @@ export function HidroterapiClient() {
                   {language === "id" ? "Tanya Admin" : "Ask Admin"}
                 </a>
               </div>
-            </motion.div>
+            </div>
 
             {/* Right: Editorial Images */}
-            <motion.div
-              className="lg:col-span-6 relative flex items-center justify-center min-h-[380px] lg:min-h-[500px]"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            >
+            <div className="lg:col-span-6 relative flex items-center justify-center min-h-[380px] lg:min-h-[500px]">
               <div className="absolute top-10 left-10 w-4/5 h-4/5 bg-hydro-soft rounded-[3rem] -rotate-3" />
               <div className="absolute top-0 right-4 w-[65%] aspect-[3/4] rounded-3xl overflow-hidden shadow-warm-lg img-zoom z-10">
                 <Image
@@ -179,7 +169,7 @@ export function HidroterapiClient() {
                   quality={80}
                 />
               </div>
-            </motion.div>
+            </div>
 
           </div>
         </div>
@@ -221,7 +211,7 @@ export function HidroterapiClient() {
               <div className="flex flex-col gap-6 mt-4">
                 {mechanisms.map((mech, idx) => (
                   <div key={idx} className="flex gap-4">
-                    <div className="flex flex-shrink-0 justify-center items-center w-12 h-12 text-lg font-black rounded-2xl border bg-hidro-soft text-hydro-deep font-display border-hidro/30">
+                    <div className="flex flex-shrink-0 justify-center items-center w-12 h-12 text-lg font-black rounded-2xl border bg-hydro-soft text-hydro-deep font-display border-hydro/30">
                       {mech.num}
                     </div>
                     <div>
@@ -253,7 +243,7 @@ export function HidroterapiClient() {
             <span className="inline-block mb-4 text-xs font-bold tracking-wider uppercase tag-pill bg-espresso/5 text-espresso/70">
               {language === "id" ? "Kasus & Penanganan" : "Cases & Treatments"}
             </span>
-            <h2 className="font-display font-black text-espresso text-3xl md:text-5.5xl leading-tight">
+            <h2 className="font-display font-black text-espresso text-3xl md:text-5xl leading-tight">
               {language === "id" ? "Bidang Aplikasi Hidroterapi" : "Hydrotherapy Applications"}
             </h2>
           </motion.div>

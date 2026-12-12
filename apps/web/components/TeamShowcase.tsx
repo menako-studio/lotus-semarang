@@ -58,7 +58,7 @@ export function TeamShowcase() {
           {members.map((member, idx) => (
             <motion.div
               key={idx}
-              className="bg-cream rounded-[2.25rem] p-6 border border-espresso/8 shadow-warm hover:shadow-warm-lg transition-all duration-300 flex items-center gap-4 group"
+              className="bg-cream rounded-[2.25rem] p-6 border border-espresso/10 shadow-warm hover:shadow-warm-lg transition-all duration-300 flex items-center gap-4 group"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}

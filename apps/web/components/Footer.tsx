@@ -17,7 +17,7 @@ export function Footer() {
   ];
 
   return (
-    <footer id="kontak" className="bg-espresso text-cream overflow-hidden">
+    <footer className="bg-espresso text-cream overflow-hidden">
       {/* ── Main Footer ── */}
       <div className="section-pad">
         <div className="container-wellness">
@@ -124,7 +124,7 @@ export function Footer() {
                   href="https://www.facebook.com/lotusacupuncturecenter/?locale=id_ID"
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackDirectContact("phone", "Facebook Lotus")}
+                  onClick={() => trackDirectContact("facebook", "Facebook Lotus")}
                   className="flex items-center gap-3 group"
                 >
                   <Facebook size={16} className="text-peach flex-shrink-0" />

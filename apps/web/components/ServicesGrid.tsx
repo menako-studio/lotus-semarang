@@ -57,12 +57,7 @@ export function ServicesGrid() {
   ];
 
   const swimCourse = {
-    eyebrow: t("services.swimCourse.eyebrow"),
-    tagline: t("services.swimCourse.tagline"),
-    title: t("services.swimCourse.title"),
-    journey: t("services.swimCourse.journey") || "Care → Recovery → Maintenance → Active",
     desc: t("services.swimCourse.desc"),
-    badge: t("services.swimCourse.badge"),
     cta: t("services.swimCourse.cta") || t("services.learnMore"),
     href: "/layanan/swim-course",
   };
@@ -198,7 +193,7 @@ export function ServicesGrid() {
               <span className="tag-pill bg-sand text-espresso font-bold text-xs uppercase tracking-wider w-fit">
                 Swim Course
               </span>
-              <h3 className="font-display font-black text-espresso text-2xl lg:text-3.5xl leading-tight">
+              <h3 className="font-display font-black text-espresso text-2xl lg:text-3xl leading-tight">
                 Swim Course
               </h3>
               <p className="font-sans font-semibold text-espresso/80 text-base md:text-lg">
@@ -210,15 +205,15 @@ export function ServicesGrid() {
 
               {/* 3 Separate Icon Badges */}
               <div className="flex flex-wrap gap-2.5 pt-1 pb-2">
-                <span className="inline-flex items-center gap-1.5 bg-white/90 border border-sand/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-espresso shadow-xs">
+                <span className="inline-flex items-center gap-1.5 bg-white/90 border border-sand/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-espresso shadow-sm">
                   <Waves size={13} className="text-[#2F9FC9]" />
                   {language === "en" ? "Private pool" : "Kolam privat"}
                 </span>
-                <span className="inline-flex items-center gap-1.5 bg-white/90 border border-sand/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-espresso shadow-xs">
+                <span className="inline-flex items-center gap-1.5 bg-white/90 border border-sand/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-espresso shadow-sm">
                   <UserCheck size={13} className="text-[#2F9FC9]" />
                   {language === "en" ? "Children, adults, seniors" : "Anak, dewasa, lansia"}
                 </span>
-                <span className="inline-flex items-center gap-1.5 bg-white/90 border border-sand/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-espresso shadow-xs">
+                <span className="inline-flex items-center gap-1.5 bg-white/90 border border-sand/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-espresso shadow-sm">
                   <Award size={13} className="text-[#2F9FC9]" />
                   {language === "en" ? "Experienced instructors" : "Instruktur berpengalaman"}
                 </span>

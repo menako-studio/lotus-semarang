@@ -49,7 +49,7 @@ export function ContactSection() {
   };
 
   return (
-    <section id="kontak" className="py-20 lg:py-28 bg-[#FAF7F2] relative overflow-hidden" aria-labelledby="contact-heading">
+    <section id="kontak" className="scroll-mt-20 py-20 lg:py-28 bg-[#FAF7F2] relative overflow-hidden" aria-labelledby="contact-heading">
       {/* Subtle decorative background gradient */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(232,228,217,0.4),transparent_50%)] pointer-events-none" />
 
@@ -62,9 +62,9 @@ export function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-sage-100 shadow-sm hover:shadow-md transition-shadow"
+            className="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-sage/20 shadow-sm hover:shadow-md transition-shadow"
           >
-            <div className="inline-flex items-center gap-2 bg-sage-50 text-forest text-xs font-semibold px-3 py-1.5 rounded-full mb-4 border border-sage-200/60">
+            <div className="inline-flex items-center gap-2 bg-sage-soft text-forest text-xs font-semibold px-3 py-1.5 rounded-full mb-4 border border-sage/30">
               <MessageSquare size={14} className="text-forest" />
               <span>{t("contact.eyebrow")}</span>
             </div>
@@ -92,7 +92,7 @@ export function ContactSection() {
                     value={form.nama}
                     onChange={handleChange}
                     placeholder={t("contact.namePlaceholder")}
-                    className="w-full px-4 py-3 rounded-xl border border-sage-200 bg-white font-sans text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition"
+                    className="w-full px-4 py-3 rounded-xl border border-sage/40 bg-white font-sans text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition"
                   />
                 </div>
 
@@ -110,7 +110,7 @@ export function ContactSection() {
                         className={`py-3 px-3 text-xs sm:text-sm rounded-xl font-sans font-medium transition-all text-center border ${
                           form.gender === "Perempuan" || form.gender === "Female"
                             ? "bg-forest text-cream border-forest shadow-sm"
-                            : "bg-white text-forest/80 border-sage-200 hover:border-sage-300"
+                            : "bg-white text-forest/80 border-sage/40 hover:border-sage"
                         }`}
                       >
                         {t("contact.genderFemale")}
@@ -121,7 +121,7 @@ export function ContactSection() {
                         className={`py-3 px-3 text-xs sm:text-sm rounded-xl font-sans font-medium transition-all text-center border ${
                           form.gender === "Laki-laki" || form.gender === "Male"
                             ? "bg-forest text-cream border-forest shadow-sm"
-                            : "bg-white text-forest/80 border-sage-200 hover:border-sage-300"
+                            : "bg-white text-forest/80 border-sage/40 hover:border-sage"
                         }`}
                       >
                         {t("contact.genderMale")}
@@ -142,7 +142,7 @@ export function ContactSection() {
                       value={form.usia}
                       onChange={handleChange}
                       placeholder={t("contact.agePlaceholder")}
-                      className="w-full px-4 py-3 rounded-xl border border-sage-200 bg-white font-sans text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition"
+                      className="w-full px-4 py-3 rounded-xl border border-sage/40 bg-white font-sans text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition"
                     />
                   </div>
                 </div>
@@ -150,7 +150,7 @@ export function ContactSection() {
                 {/* Pesan / Catatan */}
                 <div>
                   <label htmlFor="contact-pesan" className="block font-sans text-xs sm:text-sm font-semibold text-forest mb-2">
-                    {t("contact.messageLabel")}
+                    {t("contact.msgLabel")}
                   </label>
                   <textarea
                     id="contact-pesan"
@@ -158,8 +158,8 @@ export function ContactSection() {
                     rows={3}
                     value={form.pesan}
                     onChange={handleChange}
-                    placeholder={t("contact.messagePlaceholder")}
-                    className="w-full px-4 py-3 rounded-xl border border-sage-200 bg-white font-sans text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition resize-none"
+                    placeholder={t("contact.msgPlaceholder")}
+                    className="w-full px-4 py-3 rounded-xl border border-sage/40 bg-white font-sans text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition resize-none"
                   />
                 </div>
 
@@ -192,7 +192,7 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="px-5 py-2.5 rounded-xl border border-sage-300 text-forest text-sm font-medium hover:bg-sage-50 transition"
+                  className="px-5 py-2.5 rounded-xl border border-sage/60 text-forest text-sm font-medium hover:bg-sage-soft transition"
                 >
                   {t("contact.sendAgain")}
                 </button>
@@ -209,7 +209,7 @@ export function ContactSection() {
             className="lg:col-span-5 flex flex-col gap-6"
           >
             {/* Contact Info Card */}
-            <div className="bg-white rounded-3xl p-8 border border-sage-100 shadow-sm">
+            <div className="bg-white rounded-3xl p-8 border border-sage/20 shadow-sm">
               <h3 className="font-serif text-xl sm:text-2xl text-forest font-normal mb-6">
                 {t("contact.infoTitle")}
               </h3>
@@ -217,7 +217,7 @@ export function ContactSection() {
               <div className="space-y-5">
                 {/* Address */}
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-sage-50 text-forest flex items-center justify-center flex-shrink-0 border border-sage-100 mt-0.5">
+                  <div className="w-10 h-10 rounded-xl bg-sage-soft text-forest flex items-center justify-center flex-shrink-0 border border-sage/20 mt-0.5">
                     <MapPin size={18} />
                   </div>
                   <div>
@@ -229,7 +229,7 @@ export function ContactSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackDirectContact("maps", "Contact Section Map Address")}
-                      className="font-sans text-sm text-forest/85 hover:text-terracotta transition-colors leading-relaxed block"
+                      className="font-sans text-sm text-forest/85 hover:text-blush-deep transition-colors leading-relaxed block"
                     >
                       {t("contact.addressVal")}
                     </a>
@@ -238,7 +238,7 @@ export function ContactSection() {
 
                 {/* Operating Hours */}
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-sage-50 text-forest flex items-center justify-center flex-shrink-0 border border-sage-100 mt-0.5">
+                  <div className="w-10 h-10 rounded-xl bg-sage-soft text-forest flex items-center justify-center flex-shrink-0 border border-sage/20 mt-0.5">
                     <Clock size={18} />
                   </div>
                   <div>
@@ -295,13 +295,13 @@ export function ContactSection() {
               </div>
 
               {/* Direct WA Button */}
-              <div className="mt-7 pt-6 border-t border-sage-100">
+              <div className="mt-7 pt-6 border-t border-sage/20">
                 <a
                   href="https://wa.me/6287700303645?text=Halo%20Lotus%20Semarang%2C%20saya%20ingin%20konsultasi%20jadwal%20perawatan."
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackWhatsAppLead({ sourceLocation: "contact_section_direct_btn" })}
-                  className="w-full py-3 px-4 rounded-xl bg-sage-100/70 hover:bg-sage-100 text-forest font-sans font-medium text-sm flex items-center justify-center gap-2 transition duration-200"
+                  className="w-full py-3 px-4 rounded-xl bg-sage-light/60 hover:bg-sage-light text-forest font-sans font-medium text-sm flex items-center justify-center gap-2 transition duration-200"
                 >
                   <span>{t("contact.chatDirect")}</span>
                   <ArrowRight size={16} />
@@ -310,7 +310,7 @@ export function ContactSection() {
             </div>
 
             {/* Google Maps Embed Card */}
-            <div className="bg-white rounded-3xl p-3 border border-sage-100 shadow-sm overflow-hidden">
+            <div className="bg-white rounded-3xl p-3 border border-sage/20 shadow-sm overflow-hidden">
               <iframe
                 title="Lokasi Lotus Semarang"
                 src="https://maps.google.com/maps?q=Lotus+Semarang+Jl+Pamularsih+No+90&t=&z=15&ie=UTF8&iwloc=&output=embed"

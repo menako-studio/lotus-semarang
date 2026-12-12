@@ -1,18 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { trackEvent } from "@/lib/analytics";
 
-/* ─── Animation Helpers ──────────────────────────────────────────────────── */
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 24 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] },
-});
-
+/* ─── Entrance ──────────────────────────────────────────────────────────────
+ * The `.enter` CSS animation (globals.css) starts at first paint, so the
+ * headline and image never wait for JavaScript. A framer-motion `initial`
+ * state would render them at opacity 0 until hydration (LCP was ~4 s).
+ * ──────────────────────────────────────────────────────────────────────────── */
 /* ─── Hero Component ─────────────────────────────────────────────────────── */
 export function Hero() {
   const { t } = useLanguage();
@@ -29,14 +26,13 @@ export function Hero() {
           <div className="flex flex-col gap-6 lg:gap-8 py-8 lg:py-16">
 
             {/* Main Headline — eyebrow lives inside the h1 so the heading carries "Semarang" */}
-            <motion.h1
-              className="font-display font-black text-espresso"
+            <h1
+              className="enter font-display font-black text-espresso"
               style={{
                 fontSize: "clamp(2.75rem, 6vw, 5.25rem)",
                 lineHeight: "1.02",
                 letterSpacing: "-0.025em",
               }}
-              {...fadeUp(0.05)}
             >
               <span className="block mb-6 lg:mb-8 font-sans font-bold text-xs md:text-sm text-espresso/60 tracking-wider uppercase leading-normal">
                 {t("hero.eyebrow")}
@@ -61,18 +57,15 @@ export function Hero() {
                   />
                 </svg>
               </span>
-            </motion.h1>
+            </h1>
 
             {/* Subheading */}
-            <motion.p
-              className="font-sans text-espresso/75 leading-relaxed max-w-lg text-base md:text-lg"
-              {...fadeUp(0.25)}
-            >
+            <p className="enter font-sans text-espresso/75 leading-relaxed max-w-lg text-base md:text-lg [--enter-delay:150ms]">
               {t("hero.subheading")}
-            </motion.p>
+            </p>
 
             {/* CTA Buttons: [RESERVASI SEKARANG] [TENTANG KAMI] */}
-            <motion.div className="flex flex-wrap items-center gap-3.5 pt-2" {...fadeUp(0.35)}>
+            <div className="enter flex flex-wrap items-center gap-3.5 pt-2 [--enter-delay:250ms]">
               <a
                 href="/reservasi"
                 onClick={() => trackEvent("click_cta", { cta_name: "Hero Reservasi Sekarang", cta_location: "hero_primary" })}
@@ -91,16 +84,11 @@ export function Hero() {
               >
                 {t("hero.ctaAbout")}
               </a>
-            </motion.div>
+            </div>
           </div>
 
           {/* ── RIGHT: Image Block ── */}
-          <motion.div
-            className="relative flex items-center justify-center lg:justify-end"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          >
+          <div className="relative flex items-center justify-center lg:justify-end">
             {/* Background color blob */}
             <div
               className="absolute inset-0 rounded-[3rem] lg:rounded-[4rem] -rotate-3 bg-blush/20"
@@ -125,7 +113,7 @@ export function Hero() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
-          </motion.div>
+          </div>
 
         </div>
       </div>

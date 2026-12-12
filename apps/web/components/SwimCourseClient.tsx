@@ -99,17 +99,12 @@ export function SwimCourseClient() {
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             
             {/* Left Content */}
-            <motion.div
-              className="lg:col-span-6 flex flex-col gap-6"
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            >
+            <div className="enter lg:col-span-6 flex flex-col gap-6">
               <div>
                 <span className="tag-pill bg-hydro-soft text-hydro-deep font-bold text-xs uppercase tracking-wider mb-4 inline-block border border-hydro/30">
                   {language === "id" ? "Program Aktivitas" : "Activity Program"}
                 </span>
-                <h1 className="font-display font-black text-espresso text-5xl lg:text-7.5xl leading-[1.05] tracking-tight">
+                <h1 className="font-display font-black text-espresso text-5xl lg:text-display-lg leading-[1.05] tracking-tight">
                   Swim Course
                   <span className="block mt-2 text-3xl lg:text-5xl text-blush">
                     {language === "id" ? "di Semarang" : "in Semarang"}
@@ -155,15 +150,10 @@ export function SwimCourseClient() {
                   {language === "id" ? "Tanya Admin" : "Ask Admin"}
                 </a>
               </div>
-            </motion.div>
+            </div>
 
             {/* Right: Editorial Images */}
-            <motion.div
-              className="lg:col-span-6 relative flex items-center justify-center min-h-[380px] lg:min-h-[500px]"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            >
+            <div className="lg:col-span-6 relative flex items-center justify-center min-h-[380px] lg:min-h-[500px]">
               <div className="absolute top-10 left-10 w-4/5 h-4/5 bg-hydro-soft rounded-[3rem] -rotate-3" />
               <div className="absolute top-0 right-4 w-[65%] aspect-[3/4] rounded-3xl overflow-hidden shadow-warm-lg img-zoom z-10">
                 <Image
@@ -186,7 +176,7 @@ export function SwimCourseClient() {
                   quality={80}
                 />
               </div>
-            </motion.div>
+            </div>
 
           </div>
         </div>
@@ -260,7 +250,7 @@ export function SwimCourseClient() {
             <span className="tag-pill bg-espresso/5 text-espresso/70 font-bold text-xs uppercase tracking-wider mb-4 inline-block">
               {language === "id" ? "Program Renang" : "Swimming Programs"}
             </span>
-            <h2 className="font-display font-black text-espresso text-3xl md:text-5.5xl leading-tight">
+            <h2 className="font-display font-black text-espresso text-3xl md:text-5xl leading-tight">
               {language === "id" ? "Untuk Berbagai Tujuan" : "For Diverse Goals"}
             </h2>
           </motion.div>
