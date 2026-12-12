@@ -71,9 +71,9 @@ export function SearchableFaq() {
             placeholder={t("faq.searchPlaceholder")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-white px-6 py-4.5 pl-12 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-blush text-espresso placeholder:text-espresso/45"
+            className="w-full bg-white px-6 py-4.5 pl-12 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-blush text-espresso placeholder:text-espresso/75"
           />
-          <Search size={18} aria-hidden="true" className="absolute left-4.5 top-1/2 -translate-y-1/2 text-espresso/40" />
+          <Search size={18} aria-hidden="true" className="absolute left-4.5 top-1/2 -translate-y-1/2 text-espresso/75" />
         </motion.div>
 
         {/* Category Filters */}
@@ -93,7 +93,7 @@ export function SearchableFaq() {
               className={`px-4.5 py-2 rounded-full font-sans text-xs font-bold transition-all duration-200 ${
                 selectedCategory === cat.id
                   ? "bg-espresso text-white shadow-warm"
-                  : "bg-white text-espresso/70 hover:bg-espresso/5 border border-espresso/5"
+                  : "bg-white text-espresso/75 hover:bg-espresso/5 border border-espresso/5"
               }`}
             >
               {cat.label}
@@ -124,16 +124,16 @@ export function SearchableFaq() {
                   <ChevronDown
                     size={18}
                     aria-hidden="true"
-                    className="flex-shrink-0 text-espresso/40 transition-transform duration-300 group-open:rotate-180 group-open:text-blush"
+                    className="flex-shrink-0 text-espresso/75 transition-transform duration-300 group-open:rotate-180 group-open:text-blush"
                   />
                 </summary>
-                <div className="faq-answer px-6 pb-6 pt-1 font-sans text-espresso/70 text-sm leading-relaxed border-t border-espresso/5">
+                <div className="faq-answer px-6 pb-6 pt-1 font-sans text-espresso/75 text-sm leading-relaxed border-t border-espresso/5">
                   {faq.a}
                 </div>
               </details>
             ))
           ) : (
-            <div className="text-center py-10 font-sans text-espresso/45 text-sm">
+            <div className="text-center py-10 font-sans text-espresso/75 text-sm">
               {t("faq.noResults")}
             </div>
           )}

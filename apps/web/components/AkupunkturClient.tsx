@@ -3,8 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
 import { useLanguage } from "@/components/LanguageContext";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
@@ -98,8 +96,7 @@ export function AkupunkturClient() {
   ];
 
   return (
-    <main className="min-h-screen bg-white">
-      <Navbar />
+    <div className="min-h-screen bg-white">
 
       {/* Hero Section */}
       <section className="overflow-hidden pt-32 pb-16 lg:pt-40 lg:pb-24">
@@ -119,7 +116,7 @@ export function AkupunkturClient() {
                   </span>
                 </h1>
               </div>
-              <p className="max-w-lg font-sans text-lg leading-relaxed text-espresso/70">
+              <p className="max-w-lg font-sans text-lg leading-relaxed text-espresso/75">
                 {language === "id" 
                   ? "Akupunktur merupakan tindakan terapi yang menggunakan jarum steril sekali pakai (disposable sterile needle) yang ditusukkan pada titik-titik akupunktur di tubuh sesuai dengan kondisi dan kebutuhan pasien."
                   : "Acupuncture is a therapeutic treatment using single-use disposable sterile needles inserted at specific acupuncture points tailored to each patient's condition and needs."}
@@ -131,7 +128,7 @@ export function AkupunkturClient() {
                   className="inline-flex gap-2 items-center px-8 py-4 text-sm font-bold btn-pill-dark shadow-warm group"
                 >
                   {language === "id" ? "Reservasi Sekarang" : "Reserve Now"}
-                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                  <ArrowRight aria-hidden="true" size={16} className="transition-transform group-hover:translate-x-1" />
                 </Link>
                 <a
                   href={`https://wa.me/6287700303645?text=${encodeURIComponent(language === "id" ? "Halo Lotus, mau tanya tentang layanan Akupunktur" : "Hello Lotus, I'd like to ask about Acupuncture therapy")}`}
@@ -139,7 +136,7 @@ export function AkupunkturClient() {
                   rel="noopener noreferrer"
                   className="inline-flex gap-2 items-center px-8 py-4 text-sm font-bold btn-pill-outline"
                 >
-                  <MessageCircle size={16} className="text-forest" />
+                  <MessageCircle aria-hidden="true" size={16} className="text-forest" />
                   {language === "id" ? "Tanya Admin" : "Ask Admin"}
                 </a>
               </div>
@@ -218,7 +215,7 @@ export function AkupunkturClient() {
                       <h3 className="mb-1 text-lg font-bold font-display text-espresso">
                         {mech.title}
                       </h3>
-                      <p className="font-sans text-sm leading-relaxed text-espresso/65">
+                      <p className="font-sans text-sm leading-relaxed text-espresso/75">
                         {mech.desc}
                       </p>
                     </div>
@@ -240,7 +237,7 @@ export function AkupunkturClient() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-block mb-4 text-xs font-bold tracking-wider uppercase tag-pill bg-espresso/5 text-espresso/70">
+            <span className="inline-block mb-4 text-xs font-bold tracking-wider uppercase tag-pill bg-espresso/5 text-espresso/75">
               {language === "id" ? "Kasus & Penanganan" : "Cases & Treatments"}
             </span>
             <h2 className="font-display font-black text-espresso text-3xl md:text-5xl leading-tight">
@@ -262,7 +259,7 @@ export function AkupunkturClient() {
                     <h3 className="text-xl font-black leading-tight font-display text-espresso lg:text-2xl">
                       {app.title}
                     </h3>
-                    <p className="font-sans text-xs leading-relaxed text-espresso/65 lg:text-sm">
+                    <p className="font-sans text-xs leading-relaxed text-espresso/75 lg:text-sm">
                       {app.desc}
                     </p>
                   </div>
@@ -288,13 +285,12 @@ export function AkupunkturClient() {
               className="inline-flex gap-2 items-center px-8 py-4 text-sm font-bold btn-pill-dark shadow-warm"
             >
               {language === "id" ? "Reservasi Sekarang" : "Reserve Now"}
-              <ArrowRight size={16} />
+              <ArrowRight aria-hidden="true" size={16} />
             </Link>
           </div>
         </div>
       </section>
 
-      <Footer />
-    </main>
+    </div>
   );
 }

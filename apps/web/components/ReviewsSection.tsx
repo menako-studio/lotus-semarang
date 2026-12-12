@@ -34,7 +34,7 @@ export function ReviewsSection() {
           <h2 className="mb-4 text-3xl font-black leading-tight font-display text-espresso md:text-5xl">
             {t("reviews.title")}
           </h2>
-          <p className="font-sans text-base leading-relaxed text-espresso/65 md:text-lg">
+          <p className="font-sans text-base leading-relaxed text-espresso/75 md:text-lg">
             {t("reviews.desc")}
           </p>
         </motion.div>
@@ -65,7 +65,7 @@ export function ReviewsSection() {
                     >
                       {review.category}
                     </span>
-                    <Quote className="text-blush/30 w-7 h-7 flex-shrink-0" />
+                    <Quote aria-hidden="true" className="text-blush/30 w-7 h-7 flex-shrink-0" />
                   </div>
 
                   {/* Story text */}
@@ -83,7 +83,7 @@ export function ReviewsSection() {
                     <h3 className="font-display font-bold text-espresso text-sm md:text-base leading-snug">
                       {review.name}
                     </h3>
-                    <p className="font-sans text-xs text-espresso/55 mt-0.5">
+                    <p className="font-sans text-xs text-espresso/75 mt-0.5">
                       {review.role}
                     </p>
                   </div>

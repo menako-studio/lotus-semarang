@@ -43,7 +43,7 @@ export function TeamShowcase() {
             {t("team.subtitle")}
           </motion.p>
           <motion.p
-            className="font-sans text-espresso/65 text-sm md:text-base leading-relaxed"
+            className="font-sans text-espresso/75 text-sm md:text-base leading-relaxed"
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -76,7 +76,7 @@ export function TeamShowcase() {
                   />
                 </div>
               ) : (
-                <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-sand-soft/80 border border-sand/40 flex items-center justify-center text-espresso/70 font-display font-black text-xl flex-shrink-0">
+                <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-sand-soft/80 border border-sand/40 flex items-center justify-center text-espresso/75 font-display font-black text-xl flex-shrink-0">
                   {member.name.slice(0, 2).toUpperCase()}
                 </div>
               )}
@@ -85,7 +85,7 @@ export function TeamShowcase() {
                 <h3 className="font-display font-bold text-espresso text-base lg:text-lg leading-snug">
                   {member.name}
                 </h3>
-                <p className="font-sans text-espresso/60 text-xs sm:text-sm mt-0.5">
+                <p className="font-sans text-espresso/75 text-sm mt-0.5">
                   {member.role}
                 </p>
               </div>

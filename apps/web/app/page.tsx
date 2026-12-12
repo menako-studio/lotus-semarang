@@ -1,10 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Navbar }       from "@/components/Navbar";
 import { Hero }         from "@/components/Hero";
 import { ServicesGrid } from "@/components/ServicesGrid";
-import { Footer }       from "@/components/Footer";
 
 import { GallerySection } from "@/components/GallerySection";
 import { ReelsShowcase } from "@/components/ReelsShowcase";
@@ -18,10 +16,8 @@ export default function HomePage() {
   const { t } = useLanguage();
 
   return (
-    <main className="min-h-screen bg-white text-espresso">
+    <div className="min-h-screen bg-white text-espresso">
 
-      {/* ── 1. NAVIGATION & HERO ── */}
-      <Navbar />
       <Hero />
 
       {/* ── 3. SERVICES GRID ── */}
@@ -44,7 +40,7 @@ export default function HomePage() {
             <h2 className="mb-4 text-3xl font-black leading-tight font-display text-espresso md:text-5xl">
               {t("experience.title")}
             </h2>
-            <p className="font-sans text-base leading-relaxed text-espresso/70 md:text-lg">
+            <p className="font-sans text-base leading-relaxed text-espresso/75 md:text-lg">
               {t("experience.desc")}
             </p>
           </motion.div>
@@ -71,7 +67,7 @@ export default function HomePage() {
                     <h3 className="mb-3 text-xl font-bold leading-snug font-display text-espresso">
                       {pillar.title}
                     </h3>
-                    <p className="font-sans text-xs leading-relaxed text-espresso/70 md:text-sm">
+                    <p className="font-sans text-sm leading-relaxed text-espresso/75">
                       {pillar.desc}
                     </p>
                   </div>
@@ -102,8 +98,6 @@ export default function HomePage() {
       {/* ── 7.6. AMANA-STYLE CONTACT & MAP SECTION ── */}
       <ContactSection />
 
-      {/* ── 8. FOOTER WITH CTA ── */}
-      <Footer />
-    </main>
+    </div>
   );
 }

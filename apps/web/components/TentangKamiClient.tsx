@@ -1,8 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/components/LanguageContext";
 
@@ -10,8 +8,7 @@ export function TentangKamiClient() {
   const { t } = useLanguage();
 
   return (
-    <main className="min-h-screen bg-white text-espresso">
-      <Navbar />
+    <div className="min-h-screen bg-white text-espresso">
 
       {/* ── 1. THE HERO SECTION (Wide Title + Clean Intro) ── */}
       <section className="pt-32 pb-10 lg:pt-40 lg:pb-16 bg-white">
@@ -24,7 +21,7 @@ export function TentangKamiClient() {
           <h1 className="enter font-display font-black text-espresso text-5xl lg:text-display leading-[1.02] tracking-tight mb-8 [--enter-delay:100ms]">
             {t("tentangKamiPage.title")}
           </h1>
-          <p className="enter font-sans text-espresso/70 text-lg lg:text-xl leading-relaxed max-w-2xl mx-auto [--enter-delay:200ms]">
+          <p className="enter font-sans text-espresso/75 text-lg lg:text-xl leading-relaxed max-w-2xl mx-auto [--enter-delay:200ms]">
             {t("tentangKamiPage.desc")}
           </p>
         </div>
@@ -64,7 +61,7 @@ export function TentangKamiClient() {
               </h2>
             </motion.div>
             <motion.div
-              className="lg:col-span-7 flex flex-col gap-6 font-sans text-espresso/70 text-base md:text-lg leading-relaxed"
+              className="lg:col-span-7 flex flex-col gap-6 font-sans text-espresso/75 text-base md:text-lg leading-relaxed"
               initial={{ opacity: 0, x: 24 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -118,7 +115,7 @@ export function TentangKamiClient() {
                   <span className={`font-display font-black text-lg ${titleColors[idx % titleColors.length]}`}>
                     {val.title}
                   </span>
-                  <p className="font-sans text-espresso/65 text-sm leading-relaxed">
+                  <p className="font-sans text-espresso/75 text-sm leading-relaxed">
                     {val.desc}
                   </p>
                 </motion.div>
@@ -161,7 +158,7 @@ export function TentangKamiClient() {
               <h2 className="font-display font-black text-espresso text-3xl md:text-5xl leading-tight tracking-tight">
                 {t("tentangKamiPage.founderName")}
               </h2>
-              <div className="font-sans text-espresso/70 text-base leading-relaxed flex flex-col gap-4">
+              <div className="font-sans text-espresso/75 text-base leading-relaxed flex flex-col gap-4">
                 <p>
                   {t("tentangKamiPage.founderDesc1")}
                 </p>
@@ -184,7 +181,7 @@ export function TentangKamiClient() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="tag-pill bg-espresso/5 text-espresso/70 font-bold text-xs uppercase tracking-wider mb-4 inline-block">
+            <span className="tag-pill bg-espresso/5 text-espresso/75 font-bold text-xs uppercase tracking-wider mb-4 inline-block">
               {t("tentangKamiPage.galleryTag")}
             </span>
             <h2 className="font-display font-black text-espresso text-3xl md:text-5xl leading-tight">
@@ -228,7 +225,6 @@ export function TentangKamiClient() {
         </div>
       </section>
 
-      <Footer />
-    </main>
+    </div>
   );
 }

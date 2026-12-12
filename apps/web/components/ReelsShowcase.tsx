@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Play, X, Instagram, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
+import { Modal } from "@/components/Modal";
 import { trackReelView } from "@/lib/analytics";
 import { INSTAGRAM_URL } from "@/lib/seo";
 
@@ -63,7 +64,7 @@ export function ReelsShowcase() {
           <h2 className="text-3xl font-black leading-tight font-display text-espresso md:text-5xl">
             {t("reels.title")}
           </h2>
-          <p className="mt-3 font-sans text-sm leading-relaxed text-espresso/65">
+          <p className="mt-3 font-sans text-base leading-relaxed text-espresso/75">
             {t("reels.desc")}
           </p>
         </motion.div>
@@ -71,13 +72,15 @@ export function ReelsShowcase() {
         {/* 4 Reels Responsive Grid */}
         <div className={`flex overflow-x-auto gap-5 pb-6 scrollbar-hide snap-x snap-mandatory md:grid md:pb-0 md:gap-6 mx-auto md:overflow-visible ${GRID_BY_COUNT[reels.length] ?? GRID_BY_COUNT[4]}`}>
           {reels.map((reel, idx) => (
-            <motion.div
+            <motion.button
+              type="button"
               key={reel.id}
+              aria-label={`${t("a11y.playVideo")}: ${reel.title}`}
               onClick={() => {
                 setActiveVideoId(reel.id);
                 trackReelView(reel.id, reel.title);
               }}
-              className="flex-shrink-0 w-[240px] md:w-full snap-start group relative aspect-[9/16] rounded-[2rem] overflow-hidden bg-espresso/5 shadow-warm border border-espresso/5 cursor-pointer hover:shadow-warm-lg transition-all duration-300"
+              className="block text-left flex-shrink-0 w-[240px] md:w-full snap-start group relative aspect-[9/16] rounded-[2rem] overflow-hidden bg-espresso/5 shadow-warm border border-espresso/5 cursor-pointer hover:shadow-warm-lg transition-all duration-300"
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
@@ -88,10 +91,10 @@ export function ReelsShowcase() {
               <div className="absolute inset-0 z-0">
                 <Image
                   src={reel.thumbnail}
-                  alt={reel.title}
+                  alt=""
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 768px) 240px, (max-width: 1024px) 45vw, 280px"
+                  sizes="(max-width: 768px) 240px, 300px"
                   quality={80}
                 />
                 <div className="absolute inset-0 z-10 bg-gradient-to-t to-transparent from-espresso/90 via-espresso/30" />
@@ -100,20 +103,20 @@ export function ReelsShowcase() {
               {/* Play Button Overlay */}
               <div className="flex absolute inset-0 z-20 justify-center items-center">
                 <div className="flex justify-center items-center w-14 h-14 rounded-full transition-all duration-300 bg-cream text-espresso shadow-warm-xl group-hover:scale-110 group-hover:bg-blush group-hover:text-white">
-                  <Play size={20} className="fill-current ml-0.5" />
+                  <Play aria-hidden="true" size={20} className="fill-current ml-0.5" />
                 </div>
               </div>
 
               {/* Text details */}
               <div className="absolute bottom-6 left-6 right-6 z-20 flex flex-col gap-1.5 text-white">
-                <span className="font-sans font-bold text-[0.65rem] tracking-wider uppercase text-blush-light">
+                <span className="font-sans font-bold text-xs tracking-wider uppercase text-blush-light">
                   {reel.category}
                 </span>
                 <h3 className="text-sm md:text-base font-bold leading-snug font-display line-clamp-2">
                   {reel.title}
                 </h3>
               </div>
-            </motion.div>
+            </motion.button>
           ))}
         </div>
 
@@ -125,54 +128,40 @@ export function ReelsShowcase() {
             rel="noopener noreferrer"
             className="btn-pill-outline inline-flex items-center gap-2.5 px-8 py-3.5 text-sm font-bold shadow-warm hover:scale-105 transition-all"
           >
-            <Instagram size={18} className="text-blush" />
+            <Instagram aria-hidden="true" size={18} className="text-blush" />
             <span>{language === "en" ? "Watch More Reels on Instagram" : "Lihat Reels Lainnya di Instagram"}</span>
-            <ArrowRight size={16} />
+            <ArrowRight aria-hidden="true" size={16} />
           </a>
         </div>
       </div>
 
-      {/* Modal Video Player overlay */}
-      <AnimatePresence>
-        {activeVideoId && (
-          <motion.div
-            className="flex fixed inset-0 z-50 justify-center items-center p-3 sm:p-6 backdrop-blur-md bg-espresso/80 overflow-y-auto"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+      {/* Modal Video Player: native modal dialog */}
+      <Modal
+        open={!!activeVideoId}
+        onClose={() => setActiveVideoId(null)}
+        label={reels.find((r) => r.id === activeVideoId)?.title || t("a11y.playVideo")}
+        className="items-center justify-center p-3 sm:p-6 overflow-y-auto"
+      >
+        <div className="relative flex flex-col items-center justify-center max-h-full pt-14">
+          <button
+            type="button"
             onClick={() => setActiveVideoId(null)}
+            className="absolute top-0 right-0 z-50 flex justify-center items-center w-11 h-11 text-white rounded-full backdrop-blur-md transition-transform duration-200 bg-white/20 hover:bg-white/30 hover:scale-105 active:scale-95 border border-white/20 shadow-lg"
+            aria-label={t("a11y.closeVideo")}
           >
-            {/* Modal Container */}
-            <div className="relative flex flex-col items-center justify-center max-h-full">
-              {/* Close Button above/top right */}
-              <button
-                onClick={() => setActiveVideoId(null)}
-                className="absolute -top-12 right-0 sm:-top-12 sm:right-0 z-50 flex justify-center items-center w-10 h-10 text-white rounded-full backdrop-blur-md transition-transform duration-200 bg-white/20 hover:bg-white/30 hover:scale-105 active:scale-95 border border-white/20 shadow-lg"
-                aria-label="Tutup video"
-              >
-                <X size={20} />
-              </button>
-
-              <motion.div
-                className="relative w-[85vw] max-w-[380px] h-[78vh] max-h-[680px] aspect-[9/16] bg-black rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-white/20"
-                initial={{ scale: 0.92, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.92, opacity: 0 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                {/* YouTube Shorts Embed with clean viewport */}
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${activeVideoId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`}
-                  className="w-full h-full border-0 block"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                />
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <X aria-hidden="true" size={20} />
+          </button>
+          <div className="relative w-[85vw] max-w-[380px] h-[78vh] max-h-[680px] aspect-[9/16] bg-black rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-white/20">
+            <iframe
+              title={reels.find((r) => r.id === activeVideoId)?.title || "YouTube"}
+              src={`https://www.youtube-nocookie.com/embed/${activeVideoId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`}
+              className="w-full h-full border-0 block"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      </Modal>
     </section>
   );
 }

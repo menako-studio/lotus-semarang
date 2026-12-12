@@ -3,8 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
 import { useLanguage } from "@/components/LanguageContext";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
@@ -90,8 +88,7 @@ export function SwimCourseClient() {
   ];
 
   return (
-    <main className="min-h-screen bg-white">
-      <Navbar />
+    <div className="min-h-screen bg-white">
 
       {/* Hero Section */}
       <section className="pt-32 pb-16 lg:pt-40 lg:pb-24 overflow-hidden">
@@ -116,7 +113,7 @@ export function SwimCourseClient() {
                     : "Swimming to Start, Progress, and Stay Active"}
                 </p>
               </div>
-              <div className="font-sans text-espresso/70 text-base lg:text-lg leading-relaxed max-w-lg flex flex-col gap-4">
+              <div className="font-sans text-espresso/75 text-base lg:text-lg leading-relaxed max-w-lg flex flex-col gap-4">
                 <p>
                   {language === "id"
                     ? "Setiap orang memiliki kemampuan dan pengalaman yang berbeda di dalam air. Karena itu, Swim Course Lotus memberikan latihan secara personal dan bertahap, sesuai kemampuan serta tujuan masing-masing. Mulai dari belajar berenang untuk pertama kali, meningkatkan teknik, hingga menjadikan renang sebagai bagian dari rutinitas aktivitas fisik."
@@ -138,7 +135,7 @@ export function SwimCourseClient() {
                   className="btn-pill-dark font-bold text-sm px-8 py-4 shadow-warm group inline-flex items-center gap-2"
                 >
                   {language === "id" ? "Reservasi Sekarang" : "Reserve Now"}
-                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                  <ArrowRight aria-hidden="true" size={16} className="transition-transform group-hover:translate-x-1" />
                 </Link>
                 <a
                   href={`https://wa.me/6287700303645?text=${encodeURIComponent(language === "id" ? "Halo Lotus, mau tanya tentang program Swim Course" : "Hello Lotus, I'd like to ask about the Swim Course")}`}
@@ -146,7 +143,7 @@ export function SwimCourseClient() {
                   rel="noopener noreferrer"
                   className="btn-pill-outline font-bold text-sm px-8 py-4 inline-flex items-center gap-2"
                 >
-                  <MessageCircle size={16} className="text-forest" />
+                  <MessageCircle aria-hidden="true" size={16} className="text-forest" />
                   {language === "id" ? "Tanya Admin" : "Ask Admin"}
                 </a>
               </div>
@@ -225,7 +222,7 @@ export function SwimCourseClient() {
                       <h3 className="font-display font-bold text-espresso text-lg mb-1">
                         {mech.title}
                       </h3>
-                      <p className="font-sans text-espresso/65 text-sm leading-relaxed">
+                      <p className="font-sans text-espresso/75 text-sm leading-relaxed">
                         {mech.desc}
                       </p>
                     </div>
@@ -247,7 +244,7 @@ export function SwimCourseClient() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="tag-pill bg-espresso/5 text-espresso/70 font-bold text-xs uppercase tracking-wider mb-4 inline-block">
+            <span className="tag-pill bg-espresso/5 text-espresso/75 font-bold text-xs uppercase tracking-wider mb-4 inline-block">
               {language === "id" ? "Program Renang" : "Swimming Programs"}
             </span>
             <h2 className="font-display font-black text-espresso text-3xl md:text-5xl leading-tight">
@@ -267,7 +264,7 @@ export function SwimCourseClient() {
                 <h3 className="font-display font-black text-espresso text-xl leading-tight">
                   {p.title}
                 </h3>
-                <p className="font-sans text-espresso/65 text-sm leading-relaxed">
+                <p className="font-sans text-espresso/75 text-sm leading-relaxed">
                   {p.desc}
                 </p>
               </motion.div>
@@ -281,13 +278,12 @@ export function SwimCourseClient() {
               className="btn-pill-dark font-bold text-sm px-8 py-4 shadow-warm inline-flex items-center gap-2"
             >
               {language === "id" ? "Reservasi Sekarang" : "Reserve Now"}
-              <ArrowRight size={16} />
+              <ArrowRight aria-hidden="true" size={16} />
             </Link>
           </div>
         </div>
       </section>
 
-      <Footer />
-    </main>
+    </div>
   );
 }

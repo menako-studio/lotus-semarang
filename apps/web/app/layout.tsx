@@ -3,6 +3,10 @@ import { Fraunces, DM_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { SkipLink } from "@/components/SkipLink";
+import { MobileCtaBar } from "@/components/MobileCtaBar";
 import {
   ADDRESS,
   BRAND_NAME,
@@ -311,7 +315,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </noscript>
         )}
 
-        <Providers>{children}</Providers>
+        <Providers>
+          <SkipLink />
+          <Navbar />
+          <main id="main-content" tabIndex={-1} className="focus:outline-none">
+            {children}
+          </main>
+          <Footer />
+          <MobileCtaBar />
+        </Providers>
       </body>
     </html>
   );

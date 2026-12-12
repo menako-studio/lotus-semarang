@@ -34,7 +34,7 @@ export function Hero() {
                 letterSpacing: "-0.025em",
               }}
             >
-              <span className="block mb-6 lg:mb-8 font-sans font-bold text-xs md:text-sm text-espresso/60 tracking-wider uppercase leading-normal">
+              <span className="block mb-6 lg:mb-8 font-sans font-bold text-sm text-espresso/75 tracking-wider uppercase leading-normal">
                 {t("hero.eyebrow")}
               </span>
               {t("hero.titleStart")}{" "}
@@ -72,7 +72,7 @@ export function Hero() {
                 className="btn-pill-dark group gap-2.5 py-4 px-8 text-base shadow-warm"
               >
                 {t("hero.ctaStart")}
-                <ArrowRight
+                <ArrowRight aria-hidden="true"
                   size={16}
                   className="transition-transform duration-300 group-hover:translate-x-1"
                 />

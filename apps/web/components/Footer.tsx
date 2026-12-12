@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { MapPin, Phone, Instagram, Clock, Facebook } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { trackDirectContact, trackWhatsAppLead } from "@/lib/analytics";
@@ -17,7 +16,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-espresso text-cream overflow-hidden">
+    <footer className="bg-espresso text-cream overflow-hidden pb-20 md:pb-0">
       {/* ── Main Footer ── */}
       <div className="section-pad">
         <div className="container-wellness">
@@ -32,19 +31,19 @@ export function Footer() {
                 >
                   Lotus
                 </div>
-                <div className="font-sans text-cream/40 text-[0.6rem] tracking-widest uppercase mt-0.5">
+                <div className="font-sans text-cream/70 text-xs tracking-widest uppercase mt-1">
                   Akupunktur · Hidroterapi · Fisioterapi
                 </div>
               </div>
-              <p className="font-sans text-cream/55 leading-relaxed max-w-sm" style={{ fontSize: "0.9rem" }}>
+              <p className="font-sans text-cream/75 leading-relaxed max-w-sm" style={{ fontSize: "0.9rem" }}>
                 {t("footer.desc")}
               </p>
 
               {/* Operating hours */}
               <div className="flex items-start gap-3 mt-6">
-                <Clock size={15} className="text-peach mt-0.5 flex-shrink-0" />
-                <div className="font-sans text-cream/50" style={{ fontSize: "0.82rem" }}>
-                  <div className="font-semibold text-cream/70 mb-1">{t("footer.opsHours")}</div>
+                <Clock aria-hidden="true" size={15} className="text-peach mt-0.5 flex-shrink-0" />
+                <div className="font-sans text-cream/75 text-sm">
+                  <div className="font-semibold text-cream/90 mb-1">{t("footer.opsHours")}</div>
                   <div>{t("footer.mondaySaturday")}</div>
                   <div>{t("footer.sundayClosed")}</div>
                 </div>
@@ -53,15 +52,15 @@ export function Footer() {
 
             {/* Nav links */}
             <div>
-              <div className="font-sans text-cream/40 text-[0.65rem] tracking-widest uppercase mb-5 font-semibold">
+              <h2 className="font-sans text-cream/70 text-xs tracking-widest uppercase mb-4 font-semibold">
                 {t("footer.servicesHeader")}
-              </div>
-              <ul className="flex flex-col gap-3">
+              </h2>
+              <ul className="flex flex-col gap-1">
                 {navLinks.map((link) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className="font-sans text-cream/65 hover:text-cream transition-colors duration-200 text-sm"
+                      className="inline-block py-1.5 font-sans text-cream/75 hover:text-cream transition-colors duration-200 text-sm"
                     >
                       {link.label}
                     </a>
@@ -72,10 +71,10 @@ export function Footer() {
 
             {/* Contact */}
             <div>
-              <div className="font-sans text-cream/40 text-[0.65rem] tracking-widest uppercase mb-5 font-semibold">
+              <h2 className="font-sans text-cream/70 text-xs tracking-widest uppercase mb-4 font-semibold">
                 {t("footer.contactHeader")}
-              </div>
-              <div className="flex flex-col gap-4">
+              </h2>
+              <div className="flex flex-col gap-2">
 
                  {/* Address */}
                 <a
@@ -83,10 +82,10 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackDirectContact("maps", "Footer Maps Click - Jl Pamularsih")}
-                  className="flex items-start gap-3 group"
+                  className="flex items-start gap-3 py-1.5 group"
                 >
-                  <MapPin size={16} className="text-peach mt-0.5 flex-shrink-0" />
-                  <span className="font-sans text-cream/65 group-hover:text-cream transition-colors duration-200 text-sm leading-relaxed">
+                  <MapPin aria-hidden="true" size={16} className="text-peach mt-0.5 flex-shrink-0" />
+                  <span className="font-sans text-cream/75 group-hover:text-cream transition-colors duration-200 text-sm leading-relaxed">
                     Jl. Pamularsih No. 90/100, Gisikdrono,<br />Semarang Barat, Semarang 50149
                   </span>
                 </a>
@@ -97,10 +96,10 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackWhatsAppLead({ sourceLocation: "footer_phone_link" })}
-                  className="flex items-center gap-3 group"
+                  className="flex items-center gap-3 py-1.5 group"
                 >
-                  <Phone size={16} className="text-peach flex-shrink-0" />
-                  <span className="font-sans text-cream/65 group-hover:text-cream transition-colors duration-200 text-sm">
+                  <Phone aria-hidden="true" size={16} className="text-peach flex-shrink-0" />
+                  <span className="font-sans text-cream/75 group-hover:text-cream transition-colors duration-200 text-sm">
                     0877 0030 3645
                   </span>
                 </a>
@@ -111,10 +110,10 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackDirectContact("instagram", "@lotus_semarang")}
-                  className="flex items-center gap-3 group"
+                  className="flex items-center gap-3 py-1.5 group"
                 >
-                  <Instagram size={16} className="text-peach flex-shrink-0" />
-                  <span className="font-sans text-cream/65 group-hover:text-cream transition-colors duration-200 text-sm">
+                  <Instagram aria-hidden="true" size={16} className="text-peach flex-shrink-0" />
+                  <span className="font-sans text-cream/75 group-hover:text-cream transition-colors duration-200 text-sm">
                     @lotus_semarang
                   </span>
                 </a>
@@ -125,10 +124,10 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackDirectContact("facebook", "Facebook Lotus")}
-                  className="flex items-center gap-3 group"
+                  className="flex items-center gap-3 py-1.5 group"
                 >
-                  <Facebook size={16} className="text-peach flex-shrink-0" />
-                  <span className="font-sans text-cream/65 group-hover:text-cream transition-colors duration-200 text-sm">
+                  <Facebook aria-hidden="true" size={16} className="text-peach flex-shrink-0" />
+                  <span className="font-sans text-cream/75 group-hover:text-cream transition-colors duration-200 text-sm">
                     Lotus Acupuncture Center
                   </span>
                 </a>
@@ -149,10 +148,10 @@ export function Footer() {
 
           {/* Bottom bar */}
           <div className="border-t border-cream/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span className="font-sans text-cream/25 text-xs">
-              {t("footer.rights")}
+            <span className="font-sans text-cream/70 text-xs" suppressHydrationWarning>
+              © {new Date().getFullYear()} {t("footer.rights")}
             </span>
-            <span className="font-sans text-cream/20 text-xs">
+            <span className="font-sans text-cream/70 text-xs">
               Made with ❤ in Semarang
             </span>
           </div>

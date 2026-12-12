@@ -36,8 +36,8 @@ module.exports = {
         },
 
         // ─── Semantic Aliases to preserve component styling ───
-        blush:    { DEFAULT: "#D65A8C", light: "#F4C0DF", muted: "#C45A72", deep: "#B84874", soft: "#FBE9F2" },
-        lotus:    { DEFAULT: "#D65A8C", light: "#F4C0DF", muted: "#A7B89F", deep: "#B84874", soft: "#FBE9F2", green: "#A7B89F" },
+        blush:    { DEFAULT: "#D65A8C", light: "#F4C0DF", muted: "#C45A72", deep: "#A33A64", soft: "#FBE9F2" },
+        lotus:    { DEFAULT: "#D65A8C", light: "#F4C0DF", muted: "#A7B89F", deep: "#A33A64", soft: "#FBE9F2", green: "#A7B89F" },
         peach:    { DEFAULT: "#F2C4A8", light: "#FAE8DC", muted: "#E8B090", soft: "#FDF0E8" },
         sand:     { DEFAULT: "#E8D5B5", light: "#F5ECD8", muted: "#D4BF98", soft: "#FAF5EC" },
         sage:     { DEFAULT: "#A7B89F", light: "#CDE0D0", muted: "#7E9475", soft: "#EEF5EC" },

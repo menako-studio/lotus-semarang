@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { X, ZoomIn, Images, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
+import { Modal } from "@/components/Modal";
 
 interface GalleryPhoto {
   src: string;
@@ -188,12 +189,14 @@ export function GallerySection() {
         </div>
 
         {/* Initial Preview Grid (4 Curated Photos) */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8">
+        <div data-gallery-preview className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8">
           {previewPhotos.map((img, idx) => (
-            <motion.div
-              key={idx}
+            <motion.button
+              type="button"
+              key={img.src}
               onClick={() => setLightboxImg(img)}
-              className="relative rounded-3xl overflow-hidden aspect-square img-zoom shadow-warm cursor-pointer group border border-espresso/5"
+              aria-label={`${t("a11y.openPhoto")}: ${img.title}`}
+              className="relative block w-full rounded-3xl overflow-hidden aspect-square img-zoom shadow-warm cursor-pointer group border border-espresso/5"
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -207,73 +210,66 @@ export function GallerySection() {
                 sizes="(max-width: 768px) 50vw, 25vw"
                 quality={80}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-espresso/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                <p className="text-white text-xs font-semibold">{img.title}</p>
+              <div className="absolute inset-0 bg-gradient-to-t from-espresso/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex items-end p-4 text-left">
+                <p className="text-white text-sm font-semibold">{img.title}</p>
               </div>
-            </motion.div>
+            </motion.button>
           ))}
         </div>
 
         {/* [Lihat Foto Lainnya] CTA Button */}
         <div className="text-center pt-2">
           <button
+            type="button"
             onClick={() => setIsModalOpen(true)}
             className="btn-pill-dark inline-flex items-center gap-2.5 px-8 py-3.5 text-sm font-bold shadow-warm hover:scale-105 transition-all"
           >
-            <Images size={16} />
+            <Images aria-hidden="true" size={16} />
             <span>{language === "en" ? "View More Photos" : "Lihat Foto Lainnya"}</span>
-            <ChevronRight size={16} />
+            <ChevronRight aria-hidden="true" size={16} />
           </button>
         </div>
       </div>
 
       {/* ── Expandable Modal Gallery ── */}
-      <AnimatePresence>
-        {isModalOpen && (
-          <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-espresso/80 backdrop-blur-md"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <motion.div
+      <Modal open={isModalOpen} onClose={() => setIsModalOpen(false)} labelledBy="gallery-title" className="items-center justify-center p-4 sm:p-6">
+            <div
               className="bg-white w-full max-w-5xl max-h-[90vh] rounded-[2.5rem] shadow-2xl flex flex-col overflow-hidden border border-espresso/10"
-              initial={{ scale: 0.95, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 20 }}
-              transition={{ duration: 0.3 }}
             >
               {/* Modal Top Header */}
               <div className="p-6 md:p-8 border-b border-espresso/10 flex items-center justify-between bg-cream">
                 <div>
-                  <h3 className="font-display font-black text-espresso text-2xl md:text-3xl">
+                  <h2 id="gallery-title" className="font-display font-black text-espresso text-2xl md:text-3xl">
                     {language === "en" ? "Lotus Photo Gallery" : "Galeri Foto Lotus"}
-                  </h3>
-                  <p className="font-sans text-xs sm:text-sm text-espresso/60 mt-1">
+                  </h2>
+                  <p className="font-sans text-sm text-espresso/75 mt-1">
                     {language === "en"
                       ? "Explore our clean clinical facilities, acupuncture, hydrotherapy, physiotherapy, and swimming courses."
                       : "Eksplorasi fasilitas klinis, akupunktur, hidroterapi, fisioterapi, dan swim course kami."}
                   </p>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="w-10 h-10 rounded-full bg-espresso/5 hover:bg-espresso/10 flex items-center justify-center text-espresso transition-colors"
-                  aria-label="Tutup Galeri"
+                  className="w-11 h-11 flex-shrink-0 rounded-full bg-espresso/5 hover:bg-espresso/10 flex items-center justify-center text-espresso transition-colors"
+                  aria-label={t("a11y.closeGallery")}
                 >
-                  <X size={20} />
+                  <X aria-hidden="true" size={20} />
                 </button>
               </div>
 
               {/* Category Filter Tabs */}
-              <div className="px-6 md:px-8 py-4 border-b border-espresso/5 bg-white overflow-x-auto scrollbar-hide flex gap-2">
+              <div role="group" aria-label={t("a11y.photoCategories")} className="px-6 md:px-8 py-4 border-b border-espresso/5 bg-white overflow-x-auto scrollbar-hide flex gap-2">
                 {categories.map((cat) => (
                   <button
+                    type="button"
                     key={cat.id}
+                    aria-pressed={selectedCategory === cat.id}
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
+                    className={`min-h-11 px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-all ${
                       selectedCategory === cat.id
                         ? "bg-espresso text-white shadow-sm"
-                        : "bg-espresso/5 text-espresso/70 hover:bg-espresso/10 hover:text-espresso"
+                        : "bg-espresso/5 text-espresso/80 hover:bg-espresso/10 hover:text-espresso"
                     }`}
                   >
                     {cat.label}
@@ -285,14 +281,12 @@ export function GallerySection() {
               <div className="p-6 md:p-8 overflow-y-auto max-h-[calc(90vh-180px)]">
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                   {filteredPhotos.map((photo, i) => (
-                    <motion.div
-                      key={i}
-                      layout
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.3 }}
+                    <button
+                      type="button"
+                      key={photo.src}
                       onClick={() => setLightboxImg(photo)}
-                      className="relative rounded-2xl overflow-hidden aspect-square group cursor-pointer shadow-sm hover:shadow-md bg-espresso/5 border border-espresso/5"
+                      aria-label={`${t("a11y.openPhoto")}: ${photo.title}`}
+                      className="relative block w-full rounded-2xl overflow-hidden aspect-square group cursor-pointer shadow-sm hover:shadow-md bg-espresso/5 border border-espresso/5"
                     >
                       <Image
                         src={photo.src}
@@ -301,55 +295,53 @@ export function GallerySection() {
                         className="object-cover group-hover:scale-105 transition-transform duration-300"
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                       />
-                      <div className="absolute inset-0 bg-espresso/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-3 text-white">
-                        <ZoomIn size={16} className="self-end" />
-                        <p className="text-xs font-semibold leading-tight line-clamp-2">
+                      <div className="absolute inset-0 bg-espresso/60 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity flex flex-col justify-between p-3 text-white text-left">
+                        <ZoomIn aria-hidden="true" size={16} className="self-end" />
+                        <p className="text-sm font-semibold leading-tight line-clamp-2">
                           {photo.title}
                         </p>
                       </div>
-                    </motion.div>
+                    </button>
                   ))}
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </div>
+      </Modal>
 
       {/* ── Lightbox Zoom Modal ── */}
-      <AnimatePresence>
+      <Modal
+        open={!!lightboxImg}
+        onClose={() => setLightboxImg(null)}
+        labelledBy="lightbox-title"
+        className="items-center justify-center p-4"
+      >
         {lightboxImg && (
-          <motion.div
-            className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-espresso/90 backdrop-blur-md"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setLightboxImg(null)}
-          >
-            <div className="relative max-w-4xl max-h-[85vh] w-full h-full flex flex-col items-center justify-center">
-              <button
-                onClick={() => setLightboxImg(null)}
-                className="absolute top-2 right-2 z-20 w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center backdrop-blur-sm"
-              >
-                <X size={20} />
-              </button>
-              <div className="relative w-full h-full max-h-[80vh] rounded-2xl overflow-hidden">
-                <Image
-                  src={lightboxImg.src}
-                  alt={lightboxImg.alt}
-                  fill
-                  className="object-contain"
-                  sizes="90vw"
-                  quality={90}
-                />
-              </div>
-              <p className="text-white text-sm font-semibold mt-3 text-center">
-                {lightboxImg.title}
-              </p>
+          <div className="relative max-w-4xl max-h-[85vh] w-full h-full flex flex-col items-center justify-center">
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setLightboxImg(null)}
+              aria-label={t("a11y.closePhoto")}
+              className="absolute top-2 right-2 z-20 w-11 h-11 rounded-full bg-espresso/60 hover:bg-espresso/80 text-white flex items-center justify-center backdrop-blur-sm"
+            >
+              <X aria-hidden="true" size={20} />
+            </button>
+            <div className="relative w-full h-full max-h-[80vh] rounded-2xl overflow-hidden">
+              <Image
+                src={lightboxImg.src}
+                alt={lightboxImg.alt}
+                fill
+                className="object-contain"
+                sizes="90vw"
+                quality={90}
+              />
             </div>
-          </motion.div>
+            <p id="lightbox-title" className="text-white text-sm font-semibold mt-3 text-center">
+              {lightboxImg.title}
+            </p>
+          </div>
         )}
-      </AnimatePresence>
+      </Modal>
     </section>
   );
 }
