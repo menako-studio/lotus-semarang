@@ -166,6 +166,60 @@
   }
 }
 
+/* ─── Entrance ───────────────────────────────────────────────────────────────
+ * Page-load entrance for above-the-fold content. Pure CSS, so it runs at first
+ * paint instead of waiting for hydration. Stagger with `[--enter-delay:150ms]`.
+ * ──────────────────────────────────────────────────────────────────────────── */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter 0.7s var(--ease-luxury) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+}
+
+/* FAQ answer: short reveal when a <details> item opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item[open] .faq-answer {
+    animation: enter 0.35s var(--ease-luxury) both;
+    --enter-delay: 0ms;
+  }
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Utilities ───────────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Horizontal scrollers (reels on mobile, gallery filter tabs) stay scrollable
+   * by touch and trackpad without a visible scrollbar. */
+  .scrollbar-hide {
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* ─── Marquee ─────────────────────────────────────────────────────────────── */
 .marquee-track {
   display: flex;
@@ -187,4 +241,53 @@
   outline: 2px solid var(--color-blush);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* ─── Native modal dialog (components/Modal.tsx) ─────────────────────────── */
+.modal {
+  width: 100%;
+  height: 100%;
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overscroll-behavior: contain;
+}
+.modal[open] {
+  display: flex;
+}
+.modal::backdrop {
+  background: rgb(46 46 46 / 0.8);
+  backdrop-filter: blur(8px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .modal[open] {
+    animation: modal-in 0.25s var(--ease-luxury) both;
+  }
+  .modal[open]::backdrop {
+    animation: modal-fade 0.25s ease-out both;
+  }
+}
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+}
+@keyframes modal-fade {
+  from { opacity: 0; }
+}
+
+/* Navbar "Layanan" dropdown: `hidden` attribute controls visibility. */
+.dropdown-panel:not([hidden]) {
+  display: flex;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dropdown-panel:not([hidden]) {
+    animation: enter 0.2s var(--ease-luxury) both;
+  }
+}
+
+/* Keep the layout from shifting when a modal locks page scroll. */
+html {
+  scrollbar-gutter: stable;
 }

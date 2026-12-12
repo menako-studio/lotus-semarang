@@ -2,7 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, DM_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import { LanguageProvider } from "@/components/LanguageContext";
+import { Providers } from "@/components/Providers";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { SkipLink } from "@/components/SkipLink";
+import { MobileCtaBar } from "@/components/MobileCtaBar";
 import {
   ADDRESS,
   BRAND_NAME,
@@ -11,6 +15,7 @@ import {
   FACEBOOK_URL,
   INSTAGRAM_URL,
   MAPS_URL,
+  OPENING_HOURS,
   PHONE,
   SITE_NAME,
   SITE_URL,
@@ -31,7 +36,9 @@ const fraunces = Fraunces({
   variable: "--font-fraunces",
   display: "swap",
   preload: true,
-  axes: ["opsz", "SOFT", "WONK"],
+  // Only opsz is used (optical sizing for display headlines). SOFT and WONK
+  // were never set and made the preloaded font file 121 KB instead of 67 KB.
+  axes: ["opsz"],
 });
 
 const dmSans = DM_Sans({
@@ -155,16 +162,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday"
-        ],
-        "opens": "09:00",
-        "closes": "17:00"
+        "dayOfWeek": OPENING_HOURS.days,
+        "opens": OPENING_HOURS.opens,
+        "closes": OPENING_HOURS.closes
       }
     ],
     "hasOfferCatalog": {
@@ -315,9 +315,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </noscript>
         )}
 
-        <LanguageProvider>
-          {children}
-        </LanguageProvider>
+        <Providers>
+          <SkipLink />
+          <Navbar />
+          <main id="main-content" tabIndex={-1} className="focus:outline-none">
+            {children}
+          </main>
+          <Footer />
+          <MobileCtaBar />
+        </Providers>
       </body>
     </html>
   );

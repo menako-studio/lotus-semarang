@@ -150,7 +150,7 @@ Performance rules (Core Web Vitals):
 
 - **Google Business Profile.** Use a primary category such as *Acupuncture clinic*, with secondary categories *Physical therapy clinic* and
   *Swimming instructor*. The name must match the real-world signage, and the address, phone (`+62 877-0030-3645`) and hours
-  (Mon–Sat 09:00–17:00) must match the site JSON-LD in `lib/seo.ts` + `app/layout.tsx` exactly. Set the website URL to
+  (Mon–Sat 08:00–17:00) must match `OPENING_HOURS` in `lib/seo.ts` exactly (the JSON-LD and every on-page hours string derive from it). Set the website URL to
   `https://www.lotussemarang.com/` with UTM `?utm_source=google&utm_medium=organic&utm_campaign=gbp` so GBP traffic is separable in GA4.
 - Upload photos and post updates weekly, ask every satisfied patient for a Google review, and reply to all reviews.
 - Keep NAP consistent on Instagram, Halodoc/Alodokter (if listed), Google Maps, Facebook and local directories.

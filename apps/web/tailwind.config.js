@@ -36,14 +36,14 @@ module.exports = {
         },
 
         // ─── Semantic Aliases to preserve component styling ───
-        blush:    { DEFAULT: "#D65A8C", light: "#F4C0DF", muted: "#C45A72", deep: "#B84874", soft: "#FBE9F2" },
-        lotus:    { DEFAULT: "#D65A8C", light: "#F4C0DF", muted: "#A7B89F", deep: "#B84874", soft: "#FBE9F2", green: "#A7B89F" },
+        blush:    { DEFAULT: "#D65A8C", light: "#F4C0DF", muted: "#C45A72", deep: "#A33A64", soft: "#FBE9F2" },
+        lotus:    { DEFAULT: "#D65A8C", light: "#F4C0DF", muted: "#A7B89F", deep: "#A33A64", soft: "#FBE9F2", green: "#A7B89F" },
         peach:    { DEFAULT: "#F2C4A8", light: "#FAE8DC", muted: "#E8B090", soft: "#FDF0E8" },
         sand:     { DEFAULT: "#E8D5B5", light: "#F5ECD8", muted: "#D4BF98", soft: "#FAF5EC" },
         sage:     { DEFAULT: "#A7B89F", light: "#CDE0D0", muted: "#7E9475", soft: "#EEF5EC" },
         forest:   { DEFAULT: "#2E2E2E", 700: "#22392B", 600: "#2E4A37", 500: "#3D684E", 400: "#5C8C6F", 300: "#88B298", 200: "#BCD4C5", 100: "#EEF5EC" },
         terra:    { DEFAULT: "#C86A50", light: "#E08B74", muted: "#AC543D", soft: "#FAEEE8" },
-        hydro:    { DEFAULT: "#416DC2", light: "#2F9FC9", muted: "#2C4E91", soft: "#EAF2FF" },
+        hydro:    { DEFAULT: "#416DC2", light: "#2F9FC9", muted: "#2C4E91", deep: "#2C4E91", soft: "#EAF2FF" },
         espresso: { DEFAULT: "#2E2E2E", 700: "#3D3D3D", 600: "#4D4D4D", 500: "#6B6B6B", 400: "#8C8C8C", 300: "#B0B0B0", 200: "#D4D4D4", 100: "#E8E8E8" },
         cream:    { DEFAULT: "#FFFFFF", warm: "#FAF7F2", deep: "#F5EDE0" },
         ivory:    { DEFAULT: "#FFFFFF" },
@@ -79,6 +79,7 @@ module.exports = {
 
       // ─── Spacing ──────────────────────────────────────────────────────────
       spacing: {
+        "4.5": "1.125rem",
         "18": "4.5rem",
         "22": "5.5rem",
         "26": "6.5rem",

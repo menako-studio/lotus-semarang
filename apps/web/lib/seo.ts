@@ -17,6 +17,14 @@ export const INSTAGRAM_URL = "https://www.instagram.com/lotus_semarang";
 export const FACEBOOK_URL = "https://www.facebook.com/lotusacupuncturecenter";
 export const DEFAULT_OG_IMAGE = "/og-image.jpg";
 
+/* Must match the Google Business Profile hours exactly. Used by the JSON-LD,
+ * the footer, the contact section and the booking wizard's time slots. */
+export const OPENING_HOURS = {
+  days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+  opens: "08:00",
+  closes: "17:00",
+} as const;
+
 export const ADDRESS = {
   "@type": "PostalAddress",
   streetAddress: "Jl. Pamularsih No. 90/100, Gisikdrono, Semarang Barat",

@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
+import { Modal } from "@/components/Modal";
 import { trackEvent } from "@/lib/analytics";
 
 export function Navbar() {
@@ -13,6 +13,9 @@ export function Navbar() {
   const [isOpen, setIsOpen]         = useState(false);
   const [isLayananOpen, setIsLayananOpen] = useState(false);
   const { language, setLanguage, t } = useLanguage();
+  const layananButtonRef = useRef<HTMLButtonElement>(null);
+  const lastPointer = useRef<string>("mouse");
+  const hoverOpened = useRef(false);
 
   const layananItems = [
     { label: t("services.akupunktur.name"), href: "/layanan/akupunktur" },
@@ -32,24 +35,32 @@ export function Navbar() {
     trackEvent("change_language", { language: newLang });
   };
 
-  const LanguageSelector = () => (
-    <div className="flex items-center bg-espresso/5 rounded-full p-0.5 border border-espresso/10">
+  // Plain JSX, not a component: a component defined here would remount (and drop
+  // keyboard focus) on every Navbar re-render, e.g. when the language changes.
+  const languageSelector = (
+    <div role="group" aria-label={t("a11y.language")} className="flex items-center bg-espresso/5 rounded-full p-0.5 border border-espresso/10">
       <button
+        type="button"
+        lang="id"
+        aria-pressed={language === "id"}
         onClick={() => handleLanguageChange("id")}
-        className={`px-2.5 py-1 text-xs font-bold rounded-full transition-all duration-300 ${
+        className={`min-w-11 h-11 md:min-w-9 md:h-8 px-2 text-xs font-bold rounded-full transition-all duration-300 ${
           language === "id"
             ? "bg-espresso text-cream shadow-sm"
-            : "text-espresso/60 hover:text-espresso"
+            : "text-espresso/75 hover:text-espresso"
         }`}
       >
         ID
       </button>
       <button
+        type="button"
+        lang="en"
+        aria-pressed={language === "en"}
         onClick={() => handleLanguageChange("en")}
-        className={`px-2.5 py-1 text-xs font-bold rounded-full transition-all duration-300 ${
+        className={`min-w-11 h-11 md:min-w-9 md:h-8 px-2 text-xs font-bold rounded-full transition-all duration-300 ${
           language === "en"
             ? "bg-espresso text-cream shadow-sm"
-            : "text-espresso/60 hover:text-espresso"
+            : "text-espresso/75 hover:text-espresso"
         }`}
       >
         EN
@@ -70,11 +81,11 @@ export function Navbar() {
         <div className="container-wellness flex items-center justify-between">
 
           {/* Logo / Brand Name */}
-          <Link href="/" className="group flex items-center gap-3" aria-label="Lotus Akupunktur, Hidroterapi, Fisioterapi">
+          <Link href="/" className="group flex items-center gap-3" aria-label={t("a11y.home")}>
             <div className="relative w-[165px] h-[70px] md:w-[195px] md:h-[82px] transition-all duration-300">
               <Image
                 src="/logo.png"
-                alt="Lotus Akupunktur, Hidroterapi, Fisioterapi Logo"
+                alt=""
                 fill
                 priority
                 sizes="(max-width: 768px) 165px, 195px"
@@ -84,50 +95,81 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav aria-label={t("a11y.mainMenu")} className="hidden md:flex items-center gap-8">
             <Link
               href="/tentang-kami"
-              className="font-sans text-sm font-semibold text-espresso/85 hover:text-blush transition-colors duration-200 relative group"
+              className="font-sans text-sm font-semibold text-espresso/85 hover:text-blush-deep transition-colors duration-200 relative group"
             >
               {t("navbar.tentangKami")}
               <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-blush rounded-full group-hover:w-full transition-all duration-300" />
             </Link>
 
-            {/* Layanan Dropdown */}
+            {/* Layanan Dropdown: hover for mouse, click/Enter/Space for everyone, Esc to close */}
             <div
               className="relative"
-              onMouseEnter={() => setIsLayananOpen(true)}
-              onMouseLeave={() => setIsLayananOpen(false)}
+              // Hover is for real mice only: touch devices fire synthetic mouse events
+              // right after a tap, which used to close the menu again immediately.
+              onPointerEnter={(e) => {
+                if (e.pointerType !== "mouse") return;
+                hoverOpened.current = true;
+                setIsLayananOpen(true);
+              }}
+              onPointerLeave={(e) => {
+                if (e.pointerType !== "mouse") return;
+                hoverOpened.current = false;
+                setIsLayananOpen(false);
+              }}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsLayananOpen(false);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Escape" && isLayananOpen) {
+                  setIsLayananOpen(false);
+                  layananButtonRef.current?.focus();
+                }
+              }}
             >
-              <button className="flex items-center gap-1 font-sans text-sm font-semibold text-espresso/85 hover:text-blush py-2 transition-colors duration-200">
-                {t("navbar.layanan")} <ChevronDown size={14} className={`transition-transform duration-200 ${isLayananOpen ? "rotate-180 text-blush" : ""}`} />
+              <button
+                ref={layananButtonRef}
+                type="button"
+                aria-expanded={isLayananOpen}
+                aria-controls="layanan-menu"
+                onPointerDown={(e) => {
+                  lastPointer.current = e.pointerType;
+                }}
+                onClick={(e) => {
+                  const keyboard = e.detail === 0;
+                  if (!keyboard && lastPointer.current === "mouse") return setIsLayananOpen(true); // already opened by hover
+                  // Keyboard right after hovering keeps it open; otherwise toggle.
+                  const keepOpen = keyboard && hoverOpened.current; // read now: the updater below runs later
+                  hoverOpened.current = false;
+                  setIsLayananOpen((open) => (keepOpen ? true : !open));
+                }}
+                className="flex items-center gap-1 font-sans text-sm font-semibold text-espresso/85 hover:text-blush-deep py-2 transition-colors duration-200"
+              >
+                {t("navbar.layanan")} <ChevronDown aria-hidden="true" size={14} className={`transition-transform duration-200 ${isLayananOpen ? "rotate-180 text-blush-deep" : ""}`} />
               </button>
-              <AnimatePresence>
-                {isLayananOpen && (
-                  <motion.div
-                    className="absolute top-full left-0 w-48 bg-white border border-espresso/5 rounded-2xl shadow-warm-lg p-2 flex flex-col z-50 mt-1"
-                    initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    transition={{ duration: 0.2 }}
+              <div
+                id="layanan-menu"
+                hidden={!isLayananOpen}
+                className="dropdown-panel absolute top-full left-0 w-52 bg-white border border-espresso/5 rounded-2xl shadow-warm-lg p-2 flex-col z-50 mt-1"
+              >
+                {layananItems.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setIsLayananOpen(false)}
+                    className="block font-sans text-sm font-semibold text-espresso/80 hover:text-blush-deep hover:bg-blush-soft/60 px-4 py-2.5 rounded-xl transition-all"
                   >
-                    {layananItems.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className="font-sans text-xs font-semibold text-espresso/70 hover:text-blush hover:bg-blush-soft/60 px-4 py-2.5 rounded-xl transition-all"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
             </div>
 
             <Link
-              href="#kontak"
-              className="font-sans text-sm font-semibold text-espresso/85 hover:text-blush transition-colors duration-200 relative group"
+              href="/#kontak"
+              className="font-sans text-sm font-semibold text-espresso/85 hover:text-blush-deep transition-colors duration-200 relative group"
             >
               {t("navbar.kontak")}
               <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-blush rounded-full group-hover:w-full transition-all duration-300" />
@@ -136,7 +178,7 @@ export function Navbar() {
 
           {/* CTA + Language Selector + Mobile Toggle */}
           <div className="flex items-center gap-3">
-            <LanguageSelector />
+            {languageSelector}
             <a
               href="/reservasi"
               onClick={() => trackEvent("click_cta", { cta_name: "Navbar Reservasi", cta_location: "header" })}
@@ -145,80 +187,90 @@ export function Navbar() {
               {t("navbar.reservasi")}
             </a>
             <button
-              className="md:hidden p-2 rounded-full hover:bg-blush/20 transition-colors text-espresso"
-              onClick={() => setIsOpen(!isOpen)}
-              aria-label={isOpen ? t("navbar.tutupMenu") : t("navbar.bukaMenu")}
+              type="button"
+              className="md:hidden w-11 h-11 flex items-center justify-center rounded-full hover:bg-blush/20 transition-colors text-espresso"
+              onClick={() => setIsOpen(true)}
+              aria-label={t("navbar.bukaMenu")}
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
             >
-              {isOpen ? <X size={20} /> : <Menu size={20} />}
+              <Menu aria-hidden="true" size={20} />
             </button>
           </div>
         </div>
       </header>
 
-      {/* ── Mobile Menu ── */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            className="fixed inset-0 z-40 bg-white flex flex-col pt-24 pb-10 px-6"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-          >
-            <nav className="flex flex-col gap-5 mt-8">
-              <Link
-                href="/tentang-kami"
-                onClick={() => setIsOpen(false)}
-                className="font-display text-2xl font-bold text-espresso hover:text-blush transition-colors"
-              >
-                {t("navbar.tentangKami")}
-              </Link>
-
-              <div className="h-px bg-espresso/5 my-1" />
-
-              <span className="text-xs font-bold text-espresso/40 tracking-wider uppercase">
-                {t("navbar.layanan")}
-              </span>
-              {layananItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  className="font-display text-xl font-bold text-espresso/80 hover:text-blush transition-colors pl-2"
-                >
-                  {item.label}
-                </Link>
-              ))}
-
-              <div className="h-px bg-espresso/5 my-1" />
-
-              <Link
-                href="#kontak"
-                onClick={() => setIsOpen(false)}
-                className="font-display text-2xl font-bold text-espresso hover:text-blush transition-colors"
-              >
-                {t("navbar.kontak")}
-              </Link>
-            </nav>
-
-            <div className="mt-auto flex flex-col gap-4">
-              <a
-                href="/reservasi"
-                onClick={() => {
-                  setIsOpen(false);
-                  trackEvent("click_cta", { cta_name: "Mobile Menu Reservasi", cta_location: "mobile_drawer" });
-                }}
-                className="btn-pill-dark w-full text-center py-4 font-bold shadow-warm block"
-              >
-                {t("navbar.reservasi")}
-              </a>
-              <p className="text-center text-xs text-espresso/45 font-sans">
-                {t("navbar.address")}
-              </p>
+      {/* ── Mobile Menu: native modal dialog (Esc, focus trap, focus return) ── */}
+      <Modal open={isOpen} onClose={() => setIsOpen(false)} label={t("a11y.mainMenu")} className="overflow-y-auto">
+        <div id="mobile-menu" className="flex flex-col w-full min-h-full bg-white px-6 pb-10">
+          <div className="flex items-center justify-between py-4">
+            <div className="relative w-[165px] h-[70px]">
+              <Image src="/logo.png" alt="" fill sizes="165px" className="object-contain object-left" />
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setIsOpen(false)}
+              aria-label={t("navbar.tutupMenu")}
+              className="w-11 h-11 flex items-center justify-center rounded-full hover:bg-blush/20 transition-colors text-espresso"
+            >
+              <X aria-hidden="true" size={20} />
+            </button>
+          </div>
+
+          <nav aria-label={t("a11y.mainMenu")} className="flex flex-col gap-3 mt-6">
+            <Link
+              href="/tentang-kami"
+              onClick={() => setIsOpen(false)}
+              className="py-1 font-display text-2xl font-bold text-espresso hover:text-blush-deep transition-colors"
+            >
+              {t("navbar.tentangKami")}
+            </Link>
+
+            <div className="h-px bg-espresso/5 my-1" />
+
+            <span className="text-xs font-bold text-espresso/75 tracking-wider uppercase">
+              {t("navbar.layanan")}
+            </span>
+            {layananItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+                className="py-1 font-display text-xl font-bold text-espresso/85 hover:text-blush-deep transition-colors pl-2"
+              >
+                {item.label}
+              </Link>
+            ))}
+
+            <div className="h-px bg-espresso/5 my-1" />
+
+            <Link
+              href="/#kontak"
+              onClick={() => setIsOpen(false)}
+              className="py-1 font-display text-2xl font-bold text-espresso hover:text-blush-deep transition-colors"
+            >
+              {t("navbar.kontak")}
+            </Link>
+          </nav>
+
+          <div className="mt-auto pt-10 flex flex-col gap-4">
+            <a
+              href="/reservasi"
+              onClick={() => {
+                setIsOpen(false);
+                trackEvent("click_cta", { cta_name: "Mobile Menu Reservasi", cta_location: "mobile_drawer" });
+              }}
+              className="btn-pill-dark w-full justify-center py-4 font-bold shadow-warm"
+            >
+              {t("navbar.reservasi")}
+            </a>
+            <p className="text-center text-xs text-espresso/75 font-sans">
+              {t("navbar.address")}
+            </p>
+          </div>
+        </div>
+      </Modal>
     </>
   );
 }

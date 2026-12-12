@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Search, HelpCircle, ChevronDown, ChevronUp } from "lucide-react";
+import { motion } from "framer-motion";
+import { Search, HelpCircle, ChevronDown } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { trackFaqToggle } from "@/lib/analytics";
 
@@ -15,7 +15,6 @@ interface FaqItem {
 export function SearchableFaq() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const { t } = useLanguage();
 
   const categories = [
@@ -67,13 +66,14 @@ export function SearchableFaq() {
           transition={{ duration: 0.5, delay: 0.1 }}
         >
           <input
-            type="text"
+            type="search"
+            aria-label={t("faq.searchPlaceholder")}
             placeholder={t("faq.searchPlaceholder")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-white px-6 py-4.5 pl-12 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-blush text-espresso placeholder:text-espresso/45"
+            className="w-full bg-white px-6 py-4.5 pl-12 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-blush text-espresso placeholder:text-espresso/60"
           />
-          <Search size={18} className="absolute left-4.5 top-1/2 -translate-y-1/2 text-espresso/40" />
+          <Search size={18} aria-hidden="true" className="absolute left-4.5 top-1/2 -translate-y-1/2 text-espresso/75" />
         </motion.div>
 
         {/* Category Filters */}
@@ -89,12 +89,11 @@ export function SearchableFaq() {
               key={cat.id}
               onClick={() => {
                 setSelectedCategory(cat.id);
-                setOpenIndex(null);
               }}
               className={`px-4.5 py-2 rounded-full font-sans text-xs font-bold transition-all duration-200 ${
                 selectedCategory === cat.id
                   ? "bg-espresso text-white shadow-warm"
-                  : "bg-white text-espresso/70 hover:bg-espresso/5 border border-espresso/5"
+                  : "bg-white text-espresso/75 hover:bg-espresso/5 border border-espresso/5"
               }`}
             >
               {cat.label}
@@ -102,50 +101,39 @@ export function SearchableFaq() {
           ))}
         </motion.div>
 
-        {/* FAQ Accordion List */}
+        {/* FAQ Accordion List
+         * Native <details>: every answer is in the server HTML (indexable),
+         * keyboard and screen-reader support come for free, and `name` makes
+         * the items exclusive (opening one closes the others). */}
         <div className="flex flex-col gap-3 min-h-[150px]">
           {filteredFaqs.length > 0 ? (
-            filteredFaqs.map((faq, index) => (
-              <motion.div
-                key={index}
-                className="bg-white rounded-2xl border border-espresso/5 shadow-warm overflow-hidden transition-all duration-300"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: index * 0.05 }}
+            filteredFaqs.map((faq) => (
+              <details
+                key={faq.q}
+                name="lotus-faq"
+                className="faq-item group bg-white rounded-2xl border border-espresso/5 shadow-warm overflow-hidden"
+                onToggle={(e) => {
+                  if (e.currentTarget.open) trackFaqToggle(faq.q, true);
+                }}
               >
-                <button
-                  className="w-full px-6 py-5 flex items-center justify-between text-left font-display font-bold text-espresso hover:text-blush text-base md:text-lg transition-colors"
-                  onClick={() => {
-                    const isOpening = openIndex !== index;
-                    setOpenIndex(isOpening ? index : null);
-                    trackFaqToggle(faq.q, isOpening);
-                  }}
-                >
+                <summary className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left font-display font-bold text-espresso hover:text-blush-deep text-base md:text-lg transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                   <span className="flex items-center gap-3">
-                    <HelpCircle size={18} className="text-blush flex-shrink-0" />
+                    <HelpCircle size={18} className="text-blush flex-shrink-0" aria-hidden="true" />
                     {faq.q}
                   </span>
-                  {openIndex === index ? <ChevronUp size={18} className="flex-shrink-0 text-blush" /> : <ChevronDown size={18} className="flex-shrink-0 text-espresso/40" />}
-                </button>
-                <AnimatePresence>
-                  {openIndex === index && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-6 pb-6 pt-1 font-sans text-espresso/70 text-sm leading-relaxed border-t border-espresso/5">
-                        {faq.a}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
+                  <ChevronDown
+                    size={18}
+                    aria-hidden="true"
+                    className="flex-shrink-0 text-espresso/75 transition-transform duration-300 group-open:rotate-180 group-open:text-blush"
+                  />
+                </summary>
+                <div className="faq-answer px-6 pb-6 pt-1 font-sans text-espresso/75 text-sm leading-relaxed border-t border-espresso/5">
+                  {faq.a}
+                </div>
+              </details>
             ))
           ) : (
-            <div className="text-center py-10 font-sans text-espresso/45 text-sm">
+            <div className="text-center py-10 font-sans text-espresso/75 text-sm">
               {t("faq.noResults")}
             </div>
           )}

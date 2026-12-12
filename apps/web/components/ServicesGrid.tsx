@@ -22,7 +22,7 @@ export function ServicesGrid() {
       bg: "bg-blush-soft/40 hover:bg-blush-soft/60 border border-blush/25",
       accent: "bg-blush/20 text-blush-deep",
       textAccent: "text-blush-deep",
-      icon: <Sparkles className="w-5 h-5 text-blush-deep" />,
+      icon: <Sparkles aria-hidden="true" className="w-5 h-5 text-blush-deep" />,
       href: "/layanan/akupunktur",
     },
     {
@@ -37,7 +37,7 @@ export function ServicesGrid() {
       bg: "bg-hydro-soft/40 hover:bg-hydro-soft/60 border border-hydro/25",
       accent: "bg-hydro/20 text-hydro-muted",
       textAccent: "text-hydro-muted",
-      icon: <Waves className="w-5 h-5 text-hydro-muted" />,
+      icon: <Waves aria-hidden="true" className="w-5 h-5 text-hydro-muted" />,
       href: "/layanan/hidroterapi",
     },
     {
@@ -51,18 +51,13 @@ export function ServicesGrid() {
       bg: "bg-sage-soft/40 hover:bg-sage-soft/60 border border-sage/25",
       accent: "bg-sage/25 text-forest",
       textAccent: "text-forest",
-      icon: <Activity className="w-5 h-5 text-forest" />,
+      icon: <Activity aria-hidden="true" className="w-5 h-5 text-forest" />,
       href: "/layanan/fisioterapi",
     },
   ];
 
   const swimCourse = {
-    eyebrow: t("services.swimCourse.eyebrow"),
-    tagline: t("services.swimCourse.tagline"),
-    title: t("services.swimCourse.title"),
-    journey: t("services.swimCourse.journey") || "Care → Recovery → Maintenance → Active",
     desc: t("services.swimCourse.desc"),
-    badge: t("services.swimCourse.badge"),
     cta: t("services.swimCourse.cta") || t("services.learnMore"),
     href: "/layanan/swim-course",
   };
@@ -97,7 +92,7 @@ export function ServicesGrid() {
             {t("services.title")}
           </motion.h2>
           <motion.p
-            className="font-sans text-espresso/70 mt-4 leading-relaxed text-base md:text-lg"
+            className="font-sans text-espresso/75 mt-4 leading-relaxed text-base md:text-lg"
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -134,7 +129,7 @@ export function ServicesGrid() {
                   </h3>
 
                   {/* Description */}
-                  <p className="font-sans text-espresso/70 text-xs md:text-sm leading-relaxed mb-6">
+                  <p className="font-sans text-espresso/75 text-sm leading-relaxed mb-6">
                     {service.desc}
                   </p>
 
@@ -142,11 +137,11 @@ export function ServicesGrid() {
                   {service.id === "hidroterapi" && (
                     <div className="flex flex-wrap gap-2 mb-6">
                       <span className="inline-flex items-center gap-1.5 bg-white/90 border border-hydro/30 px-3 py-1.5 rounded-full text-xs font-bold text-hydro-muted">
-                        <Waves size={13} className="text-hydro" />
+                        <Waves aria-hidden="true" size={13} className="text-hydro" />
                         {language === "en" ? "Private pool" : "Kolam privat"}
                       </span>
                       <span className="inline-flex items-center gap-1.5 bg-white/90 border border-hydro/30 px-3 py-1.5 rounded-full text-xs font-bold text-hydro-muted">
-                        <UserCheck size={13} className="text-hydro" />
+                        <UserCheck aria-hidden="true" size={13} className="text-hydro" />
                         {language === "en" ? "1 patient : 1 physiotherapist" : "1 pasien : 1 fisioterapis"}
                       </span>
                     </div>
@@ -154,13 +149,13 @@ export function ServicesGrid() {
 
                   {/* Dapat Membantu Untuk (Indications list) */}
                   <div className="border-t border-espresso/10 pt-5 mb-6">
-                    <h4 className="font-sans font-bold text-xs uppercase tracking-wider text-espresso/60 mb-3">
+                    <h4 className="font-sans font-bold text-xs uppercase tracking-wider text-espresso/75 mb-3">
                       {t("services.helpsWithLabel")}
                     </h4>
                     <ul className="space-y-2">
                       {service.indications.map((ind: string, idx: number) => (
-                        <li key={idx} className="flex items-start gap-2.5 text-xs md:text-sm text-espresso/80 leading-snug">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-espresso/40 flex-shrink-0 mt-0.5" />
+                        <li key={idx} className="flex items-start gap-2.5 text-sm text-espresso/80 leading-snug">
+                          <CheckCircle2 aria-hidden="true" className="w-3.5 h-3.5 text-espresso/75 flex-shrink-0 mt-0.5" />
                           <span>{ind}</span>
                         </li>
                       ))}
@@ -176,7 +171,7 @@ export function ServicesGrid() {
                     className="group inline-flex items-center gap-2 font-sans text-sm font-bold text-espresso hover:text-blush-deep transition-colors"
                   >
                     <span>{service.cta}</span>
-                    <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+                    <ArrowRight aria-hidden="true" size={15} className="transition-transform group-hover:translate-x-1" />
                   </a>
                 </div>
               </div>
@@ -198,7 +193,7 @@ export function ServicesGrid() {
               <span className="tag-pill bg-sand text-espresso font-bold text-xs uppercase tracking-wider w-fit">
                 Swim Course
               </span>
-              <h3 className="font-display font-black text-espresso text-2xl lg:text-3.5xl leading-tight">
+              <h3 className="font-display font-black text-espresso text-2xl lg:text-3xl leading-tight">
                 Swim Course
               </h3>
               <p className="font-sans font-semibold text-espresso/80 text-base md:text-lg">
@@ -210,16 +205,16 @@ export function ServicesGrid() {
 
               {/* 3 Separate Icon Badges */}
               <div className="flex flex-wrap gap-2.5 pt-1 pb-2">
-                <span className="inline-flex items-center gap-1.5 bg-white/90 border border-sand/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-espresso shadow-xs">
-                  <Waves size={13} className="text-[#2F9FC9]" />
+                <span className="inline-flex items-center gap-1.5 bg-white/90 border border-sand/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-espresso shadow-sm">
+                  <Waves aria-hidden="true" size={13} className="text-[#2F9FC9]" />
                   {language === "en" ? "Private pool" : "Kolam privat"}
                 </span>
-                <span className="inline-flex items-center gap-1.5 bg-white/90 border border-sand/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-espresso shadow-xs">
-                  <UserCheck size={13} className="text-[#2F9FC9]" />
+                <span className="inline-flex items-center gap-1.5 bg-white/90 border border-sand/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-espresso shadow-sm">
+                  <UserCheck aria-hidden="true" size={13} className="text-[#2F9FC9]" />
                   {language === "en" ? "Children, adults, seniors" : "Anak, dewasa, lansia"}
                 </span>
-                <span className="inline-flex items-center gap-1.5 bg-white/90 border border-sand/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-espresso shadow-xs">
-                  <Award size={13} className="text-[#2F9FC9]" />
+                <span className="inline-flex items-center gap-1.5 bg-white/90 border border-sand/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-espresso shadow-sm">
+                  <Award aria-hidden="true" size={13} className="text-[#2F9FC9]" />
                   {language === "en" ? "Experienced instructors" : "Instruktur berpengalaman"}
                 </span>
               </div>
@@ -232,7 +227,7 @@ export function ServicesGrid() {
                   className="btn-pill-dark inline-flex items-center gap-2.5 py-3.5 px-7 text-sm font-bold shadow-warm group"
                 >
                   <span>{swimCourse.cta}</span>
-                  <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+                  <ArrowRight aria-hidden="true" size={15} className="transition-transform group-hover:translate-x-1" />
                 </a>
               </div>
             </div>

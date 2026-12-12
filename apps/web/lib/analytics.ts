@@ -102,7 +102,7 @@ export const trackBookingStep = (stepNumber: number, stepName: string, serviceSe
 /**
  * Track Direct Contact Actions (Phone, Directions/Google Maps, Instagram)
  */
-export const trackDirectContact = (channel: "phone" | "maps" | "instagram" | "email", label?: string) => {
+export const trackDirectContact = (channel: "phone" | "maps" | "instagram" | "facebook" | "email", label?: string) => {
   trackEvent("contact", {
     contact_method: channel,
     contact_label: label || channel,

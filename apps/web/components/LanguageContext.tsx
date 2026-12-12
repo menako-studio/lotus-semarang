@@ -27,32 +27,30 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     setMounted(true);
   }, []);
 
+  // Keep <html lang> in step so screen readers pronounce the text correctly.
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
     localStorage.setItem("lotus_language", lang);
   };
 
+  // Looks the key up in the active language, then in Indonesian. A key that
+  // exists in neither returns undefined (never the key itself), so
+  // an `||` fallback after a lookup works; scripts/check-i18n.mjs catches such keys in lint.
   const t = (key: string) => {
-    const keys = key.split(".");
-    let current: any = translations[language];
-
-    for (const k of keys) {
-      if (current && typeof current === "object" && k in current) {
-        current = current[k];
-      } else {
-        // Fallback to default language 'id'
-        let fallback: any = translations["id"];
-        for (const fk of keys) {
-          if (fallback && typeof fallback === "object" && fk in fallback) {
-            fallback = fallback[fk];
-          } else {
-            return key; // return key as fallback if not found in id either
-          }
-        }
-        return fallback;
-      }
+    const lookup = (lang: Language) =>
+      key.split(".").reduce<any>(
+        (acc, k) => (acc && typeof acc === "object" && k in acc ? acc[k] : undefined),
+        translations[lang]
+      );
+    const value = lookup(language) ?? lookup("id");
+    if (value === undefined && process.env.NODE_ENV !== "production") {
+      console.warn(`[i18n] missing translation key: ${key}`);
     }
-    return current;
+    return value;
   };
 
   return (
