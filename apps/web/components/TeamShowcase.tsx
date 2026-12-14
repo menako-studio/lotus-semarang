@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useLanguage } from "@/components/LanguageContext";
 
 export function TeamShowcase() {
@@ -15,7 +15,7 @@ export function TeamShowcase() {
         
         {/* Section Header */}
         <div className="max-w-2xl mx-auto text-center mb-14 lg:mb-18">
-          <motion.span
+          <m.span
             className="tag-pill bg-sage/30 text-forest font-bold text-xs uppercase tracking-wider mb-4 inline-block border border-sage/20"
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -23,8 +23,8 @@ export function TeamShowcase() {
             transition={{ duration: 0.5 }}
           >
             {t("team.tagline")}
-          </motion.span>
-          <motion.h2
+          </m.span>
+          <m.h2
             className="font-display font-black text-espresso text-3xl md:text-5xl leading-tight mb-4"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -32,8 +32,8 @@ export function TeamShowcase() {
             transition={{ duration: 0.6, delay: 0.1 }}
           >
             {t("team.title")}
-          </motion.h2>
-          <motion.p
+          </m.h2>
+          <m.p
             className="font-sans font-semibold text-espresso/80 text-base md:text-lg mb-3"
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -41,8 +41,8 @@ export function TeamShowcase() {
             transition={{ duration: 0.5, delay: 0.15 }}
           >
             {t("team.subtitle")}
-          </motion.p>
-          <motion.p
+          </m.p>
+          <m.p
             className="font-sans text-espresso/75 text-sm md:text-base leading-relaxed"
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -50,13 +50,13 @@ export function TeamShowcase() {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             {t("team.desc")}
-          </motion.p>
+          </m.p>
         </div>
 
         {/* Team Grid (Clean layout: photo, name, role) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {members.map((member, idx) => (
-            <motion.div
+            <m.div
               key={idx}
               className="bg-cream rounded-[2.25rem] p-6 border border-espresso/10 shadow-warm hover:shadow-warm-lg transition-all duration-300 flex items-center gap-4 group"
               initial={{ opacity: 0, y: 20 }}
@@ -89,7 +89,7 @@ export function TeamShowcase() {
                   {member.role}
                 </p>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 

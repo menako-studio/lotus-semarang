@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
@@ -16,7 +16,7 @@ export default function NotFound() {
         <div className="absolute w-[30rem] h-[30rem] bg-sage-light/15 blur-[120px] rounded-full -bottom-20 -right-20 -z-10" />
 
         <div className="container-wellness max-w-2xl px-6 py-12 flex flex-col items-center text-center relative z-10">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
@@ -37,7 +37,7 @@ export default function NotFound() {
               <ArrowLeft aria-hidden="true" className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
               {t("notFound.backHome")}
             </Link>
-          </motion.div>
+          </m.div>
         </div>
       </div>
 

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useLanguage } from "@/components/LanguageContext";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
@@ -176,7 +176,7 @@ export function HidroterapiClient() {
       <section className="bg-white section-pad">
         <div className="container-wellness">
           <div className="grid gap-12 items-center lg:grid-cols-12 lg:gap-20">
-            <motion.div
+            <m.div
               className="lg:col-span-6 relative aspect-[4/3] rounded-[3.5rem] overflow-hidden shadow-warm-lg img-zoom"
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -191,8 +191,8 @@ export function HidroterapiClient() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 quality={85}
               />
-            </motion.div>
-            <motion.div
+            </m.div>
+            <m.div
               className="flex flex-col gap-6 lg:col-span-6"
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -222,7 +222,7 @@ export function HidroterapiClient() {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -230,7 +230,7 @@ export function HidroterapiClient() {
       {/* Applications Grid: Kasus & Penanganan */}
       <section className="border-t section-pad bg-cream-warm/40 border-espresso/5">
         <div className="container-wellness">
-          <motion.div
+          <m.div
             className="mx-auto mb-16 max-w-xl text-center"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -243,10 +243,10 @@ export function HidroterapiClient() {
             <h2 className="font-display font-black text-espresso text-3xl md:text-5xl leading-tight">
               {language === "id" ? "Bidang Aplikasi Hidroterapi" : "Hydrotherapy Applications"}
             </h2>
-          </motion.div>
+          </m.div>
           <div className="grid gap-6 sm:grid-cols-2 lg:gap-8">
             {applications.map((app, i) => (
-              <motion.div
+              <m.div
                 key={i}
                 className={`${app.bg} rounded-[2.5rem] p-8 lg:p-10 flex flex-col gap-6 shadow-warm hover:-translate-y-1.5 transition-all duration-300`}
                 initial={{ opacity: 0, y: 24 }}
@@ -274,7 +274,7 @@ export function HidroterapiClient() {
                     />
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
 

@@ -27,7 +27,7 @@ export default function AkupunkturPage() {
     "@graph": [
       breadcrumbJsonLd([
         { name: "Beranda", path: "/" },
-        { name: "Layanan", path: "/#layanan" },
+        { name: "Layanan", path: "/layanan" },
         { name: "Akupunktur Medis Semarang", path: "/layanan/akupunktur" },
       ]),
       {

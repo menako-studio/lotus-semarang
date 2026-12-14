@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useLanguage } from "@/components/LanguageContext";
 
 export function TentangKamiClient() {
@@ -49,7 +49,7 @@ export function TentangKamiClient() {
       <section className="section-pad bg-white border-t border-espresso/5">
         <div className="container-wellness">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-            <motion.div
+            <m.div
               className="lg:col-span-5"
               initial={{ opacity: 0, x: -24 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -59,8 +59,8 @@ export function TentangKamiClient() {
               <h2 className="font-display font-black text-espresso text-3xl md:text-5xl leading-tight tracking-tight">
                 {t("tentangKamiPage.missionTitle")}
               </h2>
-            </motion.div>
-            <motion.div
+            </m.div>
+            <m.div
               className="lg:col-span-7 flex flex-col gap-6 font-sans text-espresso/75 text-base md:text-lg leading-relaxed"
               initial={{ opacity: 0, x: 24 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -73,7 +73,7 @@ export function TentangKamiClient() {
               <p>
                 {t("tentangKamiPage.missionDesc2")}
               </p>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -104,7 +104,7 @@ export function TentangKamiClient() {
                 "text-espresso",
               ];
               return (
-                <motion.div
+                <m.div
                   key={idx}
                   className={`flex flex-col gap-3.5 bg-white/90 p-7 rounded-3xl border shadow-warm hover:shadow-warm-lg transition-all duration-300 ${borderColors[idx % borderColors.length]}`}
                   initial={{ opacity: 0, y: 20 }}
@@ -118,7 +118,7 @@ export function TentangKamiClient() {
                   <p className="font-sans text-espresso/75 text-sm leading-relaxed">
                     {val.desc}
                   </p>
-                </motion.div>
+                </m.div>
               );
             })}
           </div>
@@ -129,7 +129,7 @@ export function TentangKamiClient() {
       <section className="section-pad bg-white">
         <div className="container-wellness">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
-            <motion.div
+            <m.div
               className="lg:col-span-5 relative aspect-[3/4] rounded-[2.5rem] overflow-hidden shadow-warm-lg img-zoom"
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -144,8 +144,8 @@ export function TentangKamiClient() {
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 quality={85}
               />
-            </motion.div>
-            <motion.div
+            </m.div>
+            <m.div
               className="lg:col-span-7 flex flex-col gap-6"
               initial={{ opacity: 0, x: 24 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -166,7 +166,7 @@ export function TentangKamiClient() {
                   {t("tentangKamiPage.founderDesc2")}
                 </p>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -174,7 +174,7 @@ export function TentangKamiClient() {
       {/* ── 5. SPACE GALLERY (Grid of interior spaces) ── */}
       <section className="section-pad bg-cream-warm/40 border-t border-espresso/5">
         <div className="container-wellness">
-          <motion.div
+          <m.div
             className="text-center max-w-xl mx-auto mb-16"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -187,7 +187,7 @@ export function TentangKamiClient() {
             <h2 className="font-display font-black text-espresso text-3xl md:text-5xl leading-tight">
               {t("tentangKamiPage.galleryTitle")}
             </h2>
-          </motion.div>
+          </m.div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {[
               {
@@ -203,7 +203,7 @@ export function TentangKamiClient() {
                 alt: "Peralatan Terapi Medis Steril"
               }
             ].map((item, idx) => (
-              <motion.div
+              <m.div
                 key={idx}
                 className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-warm img-zoom"
                 initial={{ opacity: 0, y: 24 }}
@@ -219,7 +219,7 @@ export function TentangKamiClient() {
                   sizes="(max-width: 640px) 100vw, 33vw"
                   quality={80}
                 />
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>

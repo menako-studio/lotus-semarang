@@ -101,11 +101,6 @@ export const metadata: Metadata = {
     description: "Klinik akupunktur & kolam hidroterapi privat semi-outdoor profesional di Semarang.",
     images: [DEFAULT_OG_IMAGE],
   },
-  icons: {
-    icon: [{ url: "/icon.png", type: "image/png" }],
-    shortcut: ["/icon.png"],
-    apple: [{ url: "/icon.png", type: "image/png" }],
-  },
   robots: {
     index: true,
     follow: true,
@@ -153,6 +148,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "currenciesAccepted": "IDR",
     "paymentAccepted": "Cash, QRIS, Bank Transfer, Debit Card",
     "medicalSpecialty": "Physiotherapy",
+    "availableService": [
+      {
+        "@type": "MedicalTherapy",
+        "name": "Akupunktur Medis",
+        "url": `${SITE_URL}/layanan/akupunktur`
+      },
+      {
+        "@type": "MedicalTherapy",
+        "name": "Hidroterapi",
+        "url": `${SITE_URL}/layanan/hidroterapi`
+      }
+    ],
+    "founder": {
+      "@type": "Person",
+      "name": "drg. Arini Jannata, S.Tr.Akup, MM",
+      "jobTitle": "Founder & Terapis Akupunktur",
+      "image": `${SITE_URL}/images/1670255493152.jpg`,
+      "worksFor": { "@id": CLINIC_ID }
+    },
     "address": ADDRESS,
     "geo": {
       "@type": "GeoCoordinates",

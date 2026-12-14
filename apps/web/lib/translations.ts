@@ -28,6 +28,7 @@ export const translations: Record<string, any> = {
     },
     services: {
       eyebrow: "Layanan Lotus",
+      hubTitle: "Layanan Kami di Semarang",
       title: "Temukan Perawatan yang Sesuai\nuntukmu.",
       subheading: "Di Lotus, setiap perawatan disesuaikan dengan kondisi, tujuan, dan kebutuhanmu—dengan pendekatan yang personal dan profesional.",
       helpsWithLabel: "Dapat membantu untuk:",
@@ -268,6 +269,7 @@ export const translations: Record<string, any> = {
       ageHint: "Untuk bayi, tulis usia dalam bulan, misalnya 6 bulan.",
       orBook: "Sudah tahu kapan ingin datang? Pilih tanggal dan jam di halaman reservasi.",
       orBookCta: "Pilih jadwal",
+      showMap: "Tampilkan peta",
       infoTitle: "Info tentang Kami",
       addressLabel: "Alamat",
       addressVal: "Jl. Pamularsih No. 90/100, Gisikdrono, Semarang Barat, Semarang 50149",
@@ -520,6 +522,7 @@ export const translations: Record<string, any> = {
     },
     services: {
       eyebrow: "Lotus Services",
+      hubTitle: "Our Services in Semarang",
       title: "Find the Care Tailored\nFor You.",
       subheading: "At Lotus, every treatment is tailored to your condition, goals, and needs — with a personalized and professional approach.",
       helpsWithLabel: "Can help with:",
@@ -760,6 +763,7 @@ export const translations: Record<string, any> = {
       ageHint: "For babies, write the age in months, for example 6 months.",
       orBook: "Already know when you want to come? Pick a date and time on the booking page.",
       orBookCta: "Pick a time",
+      showMap: "Show map",
       infoTitle: "About Lotus",
       addressLabel: "Address",
       addressVal: "Jl. Pamularsih No. 90/100, Gisikdrono, West Semarang, Semarang 50149",

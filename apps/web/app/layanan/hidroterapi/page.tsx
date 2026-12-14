@@ -25,7 +25,7 @@ export default function HidroterapiPage() {
     "@graph": [
       breadcrumbJsonLd([
         { name: "Beranda", path: "/" },
-        { name: "Layanan", path: "/#layanan" },
+        { name: "Layanan", path: "/layanan" },
         { name: "Hidroterapi Privat Semarang", path: "/layanan/hidroterapi" },
       ]),
       {
