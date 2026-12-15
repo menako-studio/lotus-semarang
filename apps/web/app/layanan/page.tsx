@@ -3,7 +3,7 @@ import { LayananHub } from "@/components/LayananHub";
 import { SITE_URL, breadcrumbJsonLd, clinicRef, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Layanan Akupunktur, Hidroterapi, Fisioterapi & Swim Course Semarang",
+  title: "Layanan Lotus Semarang: Akupunktur, Hidroterapi & Lainnya",
   description:
     "Semua layanan Lotus di Semarang Barat: akupunktur medis, hidroterapi privat, fisioterapi, dan kursus renang privat. Pilih layanan yang sesuai kebutuhanmu.",
   path: "/layanan",

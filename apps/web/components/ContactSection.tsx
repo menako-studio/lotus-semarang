@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { m } from "framer-motion";
 import { MapPin, Clock, Phone, Instagram, CheckCircle2, MessageSquare, Send, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
@@ -17,6 +17,12 @@ export function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
   // Google Maps is a heavy third-party script: load it only when the visitor asks.
   const [mapLoaded, setMapLoaded] = useState(false);
+  const mapRef = useRef<HTMLDivElement>(null);
+  // The "Show map" button disappears once the map loads; move focus to the map
+  // container so keyboard and screen-reader users are not dropped to <body>.
+  useEffect(() => {
+    if (mapLoaded) mapRef.current?.focus();
+  }, [mapLoaded]);
   const [errors, setErrors] = useState<{ nama?: string; usia?: string }>({});
   const namaRef = useRef<HTMLInputElement>(null);
   const usiaRef = useRef<HTMLInputElement>(null);
@@ -333,7 +339,7 @@ export function ContactSection() {
             </div>
 
             {/* Map: facade, the Google Maps iframe loads only on request */}
-            <div className="bg-white rounded-3xl p-3 border border-sage/20 shadow-sm overflow-hidden">
+            <div ref={mapRef} tabIndex={-1} className="bg-white rounded-3xl p-3 border border-sage/20 shadow-sm overflow-hidden focus:outline-none">
               {mapLoaded ? (
                 <iframe
                   title="Lokasi Lotus Semarang"
