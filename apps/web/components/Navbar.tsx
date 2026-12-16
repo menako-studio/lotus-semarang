@@ -186,13 +186,13 @@ export function Navbar() {
           {/* CTA + Language Selector + Mobile Toggle */}
           <div className="flex items-center gap-3">
             {languageSelector}
-            <a
+            <Link
               href="/reservasi"
               onClick={() => trackEvent("click_cta", { cta_name: "Navbar Reservasi", cta_location: "header" })}
               className="hidden sm:inline-flex btn-pill-dark text-xs px-6 py-3 font-bold shadow-warm"
             >
               {t("navbar.reservasi")}
-            </a>
+            </Link>
             <button
               type="button"
               className="md:hidden w-11 h-11 flex items-center justify-center rounded-full hover:bg-blush/20 transition-colors text-espresso"
@@ -262,7 +262,7 @@ export function Navbar() {
           </nav>
 
           <div className="mt-auto pt-10 flex flex-col gap-4">
-            <a
+            <Link
               href="/reservasi"
               onClick={() => {
                 setIsOpen(false);
@@ -271,7 +271,7 @@ export function Navbar() {
               className="btn-pill-dark w-full justify-center py-4 font-bold shadow-warm"
             >
               {t("navbar.reservasi")}
-            </a>
+            </Link>
             <p className="text-center text-xs text-espresso/75 font-sans">
               {t("navbar.address")}
             </p>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { m } from "framer-motion";
 import { ArrowRight, CheckCircle2, Waves, Activity, Sparkles, UserCheck, Award } from "lucide-react";
@@ -114,7 +115,7 @@ export function ServicesGrid() {
               transition={{ duration: 0.5, delay: i * 0.1 }}
             >
               <div
-                className={`w-full rounded-[2.25rem] p-7 lg:p-8 ${service.bg} shadow-warm flex flex-col justify-between transition-all duration-300 hover:shadow-warm-lg`}
+                className={`relative w-full rounded-[2.25rem] p-7 lg:p-8 ${service.bg} shadow-warm focus-within:ring-2 focus-within:ring-blush-deep flex flex-col justify-between transition-all duration-300 hover:shadow-warm-lg`}
               >
                 <div>
                   {/* Service Name Pill & Title (No numbers or top symbols) */}
@@ -165,14 +166,14 @@ export function ServicesGrid() {
 
                 {/* Bottom CTA Link */}
                 <div className="pt-4 border-t border-espresso/10 mt-auto">
-                  <a
+                  <Link
                     href={service.href}
                     onClick={() => trackServiceClick(service.id, service.name, "services_health_cards")}
-                    className="group inline-flex items-center gap-2 font-sans text-sm font-bold text-espresso hover:text-blush-deep transition-colors"
+                    className="group inline-flex min-h-11 items-center gap-2 font-sans text-sm font-bold text-espresso hover:text-blush-deep transition-colors after:absolute after:inset-0 after:rounded-[2.25rem] focus-visible:outline-none"
                   >
                     <span>{service.cta}</span>
                     <ArrowRight aria-hidden="true" size={15} className="transition-transform group-hover:translate-x-1" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </m.div>
@@ -221,14 +222,14 @@ export function ServicesGrid() {
 
               {/* CTA Link */}
               <div className="pt-2">
-                <a
+                <Link
                   href={swimCourse.href}
                   onClick={() => trackServiceClick("swim-course", "Swim Course", "services_journey_card")}
                   className="btn-pill-dark inline-flex items-center gap-2.5 py-3.5 px-7 text-sm font-bold shadow-warm group"
                 >
                   <span>{swimCourse.cta}</span>
                   <ArrowRight aria-hidden="true" size={15} className="transition-transform group-hover:translate-x-1" />
-                </a>
+                </Link>
               </div>
             </div>
 

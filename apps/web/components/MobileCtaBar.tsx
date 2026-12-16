@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CalendarCheck, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
@@ -24,14 +25,14 @@ export function MobileCtaBar() {
     >
       <div className="flex gap-3">
         {!onBookingPage && (
-          <a
+          <Link
             href="/reservasi"
             onClick={() => trackEvent("click_cta", { cta_name: "Mobile Bar Reservasi", cta_location: "mobile_sticky_bar" })}
             className="btn-pill-dark flex-1 justify-center gap-2 py-3 text-sm font-bold"
           >
             <CalendarCheck aria-hidden="true" size={18} />
             {t("mobileCta.reservasi")}
-          </a>
+          </Link>
         )}
         <a
           href={waHref}

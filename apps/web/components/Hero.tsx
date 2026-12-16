@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
@@ -66,7 +67,7 @@ export function Hero() {
 
             {/* CTA Buttons: [RESERVASI SEKARANG] [TENTANG KAMI] */}
             <div className="enter flex flex-wrap items-center gap-3.5 pt-2 [--enter-delay:250ms]">
-              <a
+              <Link
                 href="/reservasi"
                 onClick={() => trackEvent("click_cta", { cta_name: "Hero Reservasi Sekarang", cta_location: "hero_primary" })}
                 className="btn-pill-dark group gap-2.5 py-4 px-8 text-base shadow-warm"
@@ -76,14 +77,14 @@ export function Hero() {
                   size={16}
                   className="transition-transform duration-300 group-hover:translate-x-1"
                 />
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/tentang-kami"
                 onClick={() => trackEvent("click_cta", { cta_name: "Hero Tentang Kami", cta_location: "hero_secondary" })}
                 className="btn-pill-outline py-4 px-8 text-base"
               >
                 {t("hero.ctaAbout")}
-              </a>
+              </Link>
             </div>
           </div>
 

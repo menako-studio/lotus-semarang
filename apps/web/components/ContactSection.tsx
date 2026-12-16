@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { m } from "framer-motion";
 import { MapPin, Clock, Phone, Instagram, CheckCircle2, MessageSquare, Send, ArrowRight } from "lucide-react";
@@ -202,9 +203,9 @@ export function ContactSection() {
                 {/* One flow: people who already know their date go to the booking wizard */}
                 <p className="text-center font-sans text-sm text-forest/80 border-t border-sage/20 pt-5">
                   {t("contact.orBook")}{" "}
-                  <a href="/reservasi" className="font-semibold text-forest underline underline-offset-4 hover:text-blush-deep">
+                  <Link href="/reservasi" className="font-semibold text-forest underline underline-offset-4 hover:text-blush-deep">
                     {t("contact.orBookCta")}
-                  </a>
+                  </Link>
                 </p>
               </form>
             ) : (
@@ -258,7 +259,7 @@ export function ContactSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackDirectContact("maps", "Contact Section Map Address")}
-                      className="font-sans text-sm text-forest/85 hover:text-blush-deep transition-colors leading-relaxed block"
+                      className="font-sans text-sm text-forest/85 hover:text-blush-deep transition-colors leading-relaxed block py-2"
                     >
                       {t("contact.addressVal")}
                     </a>
@@ -294,7 +295,7 @@ export function ContactSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackDirectContact("phone", "Contact Section WA Direct")}
-                      className="font-sans text-sm font-medium text-forest hover:text-emerald-700 transition-colors"
+                      className="font-sans text-sm font-medium text-forest hover:text-emerald-700 transition-colors inline-flex min-h-11 items-center"
                     >
                       +62 877-0030-3645
                     </a>
@@ -315,7 +316,7 @@ export function ContactSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackDirectContact("instagram", "Contact Section IG Direct")}
-                      className="font-sans text-sm font-medium text-forest hover:text-pink-700 transition-colors"
+                      className="font-sans text-sm font-medium text-forest hover:text-pink-700 transition-colors inline-flex min-h-11 items-center"
                     >
                       @lotus_semarang
                     </a>
