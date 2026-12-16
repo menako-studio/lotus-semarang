@@ -16,6 +16,7 @@ export function Navbar() {
   const layananButtonRef = useRef<HTMLButtonElement>(null);
   const lastPointer = useRef<string>("mouse");
   const hoverOpened = useRef(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const layananItems = [
     { label: t("services.akupunktur.name"), href: "/layanan/akupunktur" },
@@ -111,13 +112,16 @@ export function Navbar() {
               // right after a tap, which used to close the menu again immediately.
               onPointerEnter={(e) => {
                 if (e.pointerType !== "mouse") return;
+                clearTimeout(closeTimer.current);
                 hoverOpened.current = true;
                 setIsLayananOpen(true);
               }}
               onPointerLeave={(e) => {
                 if (e.pointerType !== "mouse") return;
                 hoverOpened.current = false;
-                setIsLayananOpen(false);
+                // Grace period so a slightly diagonal move toward a child doesn't close the menu.
+                clearTimeout(closeTimer.current);
+                closeTimer.current = setTimeout(() => setIsLayananOpen(false), 250);
               }}
               onBlur={(e) => {
                 if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsLayananOpen(false);
@@ -152,18 +156,21 @@ export function Navbar() {
               <div
                 id="layanan-menu"
                 hidden={!isLayananOpen}
-                className="dropdown-panel absolute top-full left-0 w-52 bg-white border border-espresso/5 rounded-2xl shadow-warm-lg p-2 flex-col z-50 mt-1"
+                className="dropdown-panel absolute top-full left-0 w-60 pt-3 z-50 flex-col"
               >
-                {layananItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setIsLayananOpen(false)}
-                    className="block font-sans text-sm font-semibold text-espresso/80 hover:text-blush-deep hover:bg-blush-soft/60 px-4 py-2.5 rounded-xl transition-all"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
+                {/* pt-3 above is a hover bridge: no dead gap between trigger and card */}
+                <div className="bg-white border border-espresso/5 rounded-2xl shadow-warm-lg p-2 flex flex-col">
+                  {layananItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setIsLayananOpen(false)}
+                      className="block font-sans text-sm font-semibold text-espresso/80 hover:text-blush-deep hover:bg-blush-soft/60 px-4 py-3 rounded-xl transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
 
