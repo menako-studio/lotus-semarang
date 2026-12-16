@@ -25,6 +25,8 @@ export const translations: Record<string, any> = {
       subheading: "Karena merawat tubuh bukan hanya tentang mengatasi keluhan, tetapi juga tentang menjaga dan menikmati kualitas hidup. Di Lotus, setiap perawatan dilakukan secara personal, profesional, dan privat dalam suasana yang nyaman.",
       ctaStart: "Reservasi Sekarang",
       ctaAbout: "Tentang Kami",
+      sectionLabel: "Lotus Akupunktur, Hidroterapi, Fisioterapi",
+      imageAlt: "Terapis profesional Lotus Semarang memberikan perawatan dalam suasana yang nyaman dan privat",
     },
     services: {
       eyebrow: "Layanan Lotus",
@@ -520,6 +522,8 @@ export const translations: Record<string, any> = {
       subheading: "Because caring for your body is not just about addressing complaints, but also about maintaining and enjoying your quality of life. At Lotus, each treatment is delivered personally, professionally, and privately in a comfortable atmosphere.",
       ctaStart: "Book Reservation",
       ctaAbout: "About Us",
+      sectionLabel: "Lotus Acupuncture, Hydrotherapy, Physiotherapy",
+      imageAlt: "A Lotus Semarang therapist giving care in a comfortable, private setting",
     },
     services: {
       eyebrow: "Lotus Services",

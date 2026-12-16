@@ -90,7 +90,7 @@ export function SearchableFaq() {
               onClick={() => {
                 setSelectedCategory(cat.id);
               }}
-              className={`px-4.5 py-2 rounded-full font-sans text-xs font-bold transition-all duration-200 ${
+              className={`min-h-11 px-4.5 py-2 rounded-full font-sans text-sm font-bold transition-all duration-200 ${
                 selectedCategory === cat.id
                   ? "bg-espresso text-white shadow-warm"
                   : "bg-white text-espresso/75 hover:bg-espresso/5 border border-espresso/5"

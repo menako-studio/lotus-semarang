@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { MapPin, Phone, Instagram, Clock, Facebook } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
@@ -63,12 +64,12 @@ export function Footer() {
               <ul className="flex flex-col gap-1">
                 {navLinks.map((link) => (
                   <li key={link.href}>
-                    <a
+                    <Link
                       href={link.href}
-                      className="inline-block py-1.5 font-sans text-cream/75 hover:text-cream transition-colors duration-200 text-sm"
+                      className="inline-block py-3 md:py-1.5 font-sans text-cream/75 hover:text-cream transition-colors duration-200 text-sm"
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -87,7 +88,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackDirectContact("maps", "Footer Maps Click - Jl Pamularsih")}
-                  className="flex items-start gap-3 py-1.5 group"
+                  className="flex items-start gap-3 py-3 md:py-1.5 group"
                 >
                   <MapPin aria-hidden="true" size={16} className="text-peach mt-0.5 flex-shrink-0" />
                   <span className="font-sans text-cream/75 group-hover:text-cream transition-colors duration-200 text-sm leading-relaxed">
@@ -101,7 +102,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackWhatsAppLead({ sourceLocation: "footer_phone_link" })}
-                  className="flex items-center gap-3 py-1.5 group"
+                  className="flex items-center gap-3 py-3 md:py-1.5 group"
                 >
                   <Phone aria-hidden="true" size={16} className="text-peach flex-shrink-0" />
                   <span className="font-sans text-cream/75 group-hover:text-cream transition-colors duration-200 text-sm">
@@ -115,7 +116,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackDirectContact("instagram", "@lotus_semarang")}
-                  className="flex items-center gap-3 py-1.5 group"
+                  className="flex items-center gap-3 py-3 md:py-1.5 group"
                 >
                   <Instagram aria-hidden="true" size={16} className="text-peach flex-shrink-0" />
                   <span className="font-sans text-cream/75 group-hover:text-cream transition-colors duration-200 text-sm">
@@ -129,7 +130,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackDirectContact("facebook", "Facebook Lotus")}
-                  className="flex items-center gap-3 py-1.5 group"
+                  className="flex items-center gap-3 py-3 md:py-1.5 group"
                 >
                   <Facebook aria-hidden="true" size={16} className="text-peach flex-shrink-0" />
                   <span className="font-sans text-cream/75 group-hover:text-cream transition-colors duration-200 text-sm">

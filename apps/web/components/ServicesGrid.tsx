@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { m } from "framer-motion";
 import { ArrowRight, CheckCircle2, Waves, Activity, Sparkles, UserCheck, Award } from "lucide-react";
@@ -56,6 +57,7 @@ export function ServicesGrid() {
     },
   ];
 
+  const swimBadges: string[] = t("services.swimCourse.badges") || [];
   const swimCourse = {
     desc: t("services.swimCourse.desc"),
     cta: t("services.swimCourse.cta") || t("services.learnMore"),
@@ -114,7 +116,7 @@ export function ServicesGrid() {
               transition={{ duration: 0.5, delay: i * 0.1 }}
             >
               <div
-                className={`w-full rounded-[2.25rem] p-7 lg:p-8 ${service.bg} shadow-warm flex flex-col justify-between transition-all duration-300 hover:shadow-warm-lg`}
+                className={`relative w-full rounded-[2.25rem] p-7 lg:p-8 ${service.bg} shadow-warm focus-within:ring-2 focus-within:ring-blush-deep flex flex-col justify-between transition-all duration-300 hover:shadow-warm-lg`}
               >
                 <div>
                   {/* Service Name Pill & Title (No numbers or top symbols) */}
@@ -165,14 +167,14 @@ export function ServicesGrid() {
 
                 {/* Bottom CTA Link */}
                 <div className="pt-4 border-t border-espresso/10 mt-auto">
-                  <a
+                  <Link
                     href={service.href}
                     onClick={() => trackServiceClick(service.id, service.name, "services_health_cards")}
-                    className="group inline-flex items-center gap-2 font-sans text-sm font-bold text-espresso hover:text-blush-deep transition-colors"
+                    className="group inline-flex min-h-11 items-center gap-2 font-sans text-sm font-bold text-espresso hover:text-blush-deep transition-colors after:absolute after:inset-0 after:rounded-[2.25rem] focus-visible:outline-none"
                   >
                     <span>{service.cta}</span>
                     <ArrowRight aria-hidden="true" size={15} className="transition-transform group-hover:translate-x-1" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </m.div>
@@ -190,14 +192,11 @@ export function ServicesGrid() {
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 flex flex-col gap-4">
-              <span className="tag-pill bg-sand text-espresso font-bold text-xs uppercase tracking-wider w-fit">
-                Swim Course
-              </span>
               <h3 className="font-display font-black text-espresso text-2xl lg:text-3xl leading-tight">
-                Swim Course
+                {t("services.swimCourse.title")}
               </h3>
               <p className="font-sans font-semibold text-espresso/80 text-base md:text-lg">
-                {language === "en" ? "Private swimming for children, adults, to seniors" : "Renang privat untuk anak, dewasa, hingga lansia"}
+                {t("services.swimCourse.tagline")}
               </p>
               <p className="font-sans text-espresso/75 text-sm md:text-base leading-relaxed">
                 {swimCourse.desc}
@@ -207,28 +206,28 @@ export function ServicesGrid() {
               <div className="flex flex-wrap gap-2.5 pt-1 pb-2">
                 <span className="inline-flex items-center gap-1.5 bg-white/90 border border-sand/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-espresso shadow-sm">
                   <Waves aria-hidden="true" size={13} className="text-[#2F9FC9]" />
-                  {language === "en" ? "Private pool" : "Kolam privat"}
+                  {swimBadges[0]}
                 </span>
                 <span className="inline-flex items-center gap-1.5 bg-white/90 border border-sand/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-espresso shadow-sm">
                   <UserCheck aria-hidden="true" size={13} className="text-[#2F9FC9]" />
-                  {language === "en" ? "Children, adults, seniors" : "Anak, dewasa, lansia"}
+                  {swimBadges[1]}
                 </span>
                 <span className="inline-flex items-center gap-1.5 bg-white/90 border border-sand/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-espresso shadow-sm">
                   <Award aria-hidden="true" size={13} className="text-[#2F9FC9]" />
-                  {language === "en" ? "Experienced instructors" : "Instruktur berpengalaman"}
+                  {swimBadges[2]}
                 </span>
               </div>
 
               {/* CTA Link */}
               <div className="pt-2">
-                <a
+                <Link
                   href={swimCourse.href}
                   onClick={() => trackServiceClick("swim-course", "Swim Course", "services_journey_card")}
                   className="btn-pill-dark inline-flex items-center gap-2.5 py-3.5 px-7 text-sm font-bold shadow-warm group"
                 >
                   <span>{swimCourse.cta}</span>
                   <ArrowRight aria-hidden="true" size={15} className="transition-transform group-hover:translate-x-1" />
-                </a>
+                </Link>
               </div>
             </div>
 
