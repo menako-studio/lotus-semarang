@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Hero }         from "@/components/Hero";
 import { ServicesGrid } from "@/components/ServicesGrid";
 
@@ -27,7 +27,7 @@ export default function HomePage() {
       <section id="tentang" className="bg-white border-t section-pad border-espresso/5">
         <div className="container-wellness">
           
-          <motion.div
+          <m.div
             className="mx-auto mb-16 max-w-2xl text-center lg:mb-20"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -43,7 +43,7 @@ export default function HomePage() {
             <p className="font-sans text-base leading-relaxed text-espresso/75 md:text-lg">
               {t("experience.desc")}
             </p>
-          </motion.div>
+          </m.div>
 
           {/* 4 Pillars Grid (Clean, no top emojis, 2 photos removed) */}
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -55,7 +55,7 @@ export default function HomePage() {
                 "bg-sand-soft/40 border-sand/30",
               ];
               return (
-                <motion.div
+                <m.div
                   key={pillar.title}
                   className={`rounded-[2rem] p-7 border ${bgColors[index % bgColors.length]} shadow-warm flex flex-col justify-between`}
                   initial={{ opacity: 0, y: 20 }}
@@ -71,7 +71,7 @@ export default function HomePage() {
                       {pillar.desc}
                     </p>
                   </div>
-                </motion.div>
+                </m.div>
               );
             })}
           </div>

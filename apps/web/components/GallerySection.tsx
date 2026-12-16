@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { X, ZoomIn, Images, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { Modal } from "@/components/Modal";
@@ -168,7 +168,7 @@ export function GallerySection() {
       <div className="container-wellness">
         {/* Header */}
         <div className="text-center max-w-xl mx-auto mb-12">
-          <motion.span
+          <m.span
             className="inline-block mb-4 text-xs font-bold tracking-wider uppercase border tag-pill bg-blush/20 text-blush-deep border-blush/20"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -176,8 +176,8 @@ export function GallerySection() {
             transition={{ duration: 0.5 }}
           >
             {t("gallery.tagline")}
-          </motion.span>
-          <motion.h2
+          </m.span>
+          <m.h2
             className="font-display font-black text-espresso text-3xl md:text-5xl leading-tight tracking-tight"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -185,13 +185,13 @@ export function GallerySection() {
             transition={{ duration: 0.6, delay: 0.1 }}
           >
             {t("gallery.title")}
-          </motion.h2>
+          </m.h2>
         </div>
 
         {/* Initial Preview Grid (4 Curated Photos) */}
         <div data-gallery-preview className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8">
           {previewPhotos.map((img, idx) => (
-            <motion.button
+            <m.button
               type="button"
               key={img.src}
               onClick={() => setLightboxImg(img)}
@@ -213,7 +213,7 @@ export function GallerySection() {
               <div className="absolute inset-0 bg-gradient-to-t from-espresso/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex items-end p-4 text-left">
                 <p className="text-white text-sm font-semibold">{img.title}</p>
               </div>
-            </motion.button>
+            </m.button>
           ))}
         </div>
 

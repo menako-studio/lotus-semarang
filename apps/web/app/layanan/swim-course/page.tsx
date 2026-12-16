@@ -24,7 +24,7 @@ export default function SwimCoursePage() {
     "@graph": [
       breadcrumbJsonLd([
         { name: "Beranda", path: "/" },
-        { name: "Layanan", path: "/#layanan" },
+        { name: "Layanan", path: "/layanan" },
         { name: "Kursus Renang Privat Semarang", path: "/layanan/swim-course" },
       ]),
       {

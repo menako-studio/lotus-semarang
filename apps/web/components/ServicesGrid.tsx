@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowRight, CheckCircle2, Waves, Activity, Sparkles, UserCheck, Award } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { trackServiceClick } from "@/lib/analytics";
@@ -68,7 +68,7 @@ export function ServicesGrid() {
 
         {/* Section Header */}
         <div className="max-w-2xl mb-12 lg:mb-16">
-          <motion.span
+          <m.span
             className="tag-pill bg-blush/20 text-blush-deep font-bold text-xs uppercase tracking-wider mb-4 inline-block border border-blush/25"
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -76,8 +76,8 @@ export function ServicesGrid() {
             transition={{ duration: 0.5 }}
           >
             {t("services.eyebrow")}
-          </motion.span>
-          <motion.h2
+          </m.span>
+          <m.h2
             className="font-display font-black text-espresso whitespace-pre-line"
             style={{
               fontSize: "clamp(2rem, 4.5vw, 3.5rem)",
@@ -90,8 +90,8 @@ export function ServicesGrid() {
             transition={{ duration: 0.6, delay: 0.1 }}
           >
             {t("services.title")}
-          </motion.h2>
-          <motion.p
+          </m.h2>
+          <m.p
             className="font-sans text-espresso/75 mt-4 leading-relaxed text-base md:text-lg"
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -99,13 +99,13 @@ export function ServicesGrid() {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             {t("services.subheading")}
-          </motion.p>
+          </m.p>
         </div>
 
         {/* ── KATEGORI 1: LAYANAN KESEHATAN (3 Cards Rata / Uniform Grid) ── */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch mb-10 lg:mb-14">
           {healthServices.map((service, i) => (
-            <motion.div
+            <m.div
               key={service.id}
               className="flex"
               initial={{ opacity: 0, y: 24 }}
@@ -175,12 +175,12 @@ export function ServicesGrid() {
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
         {/* ── KATEGORI 2: SWIM COURSE (Clean Card with 3 Separate Badges) ── */}
-        <motion.div
+        <m.div
           className="rounded-[2.5rem] bg-sand-soft/50 border border-sand/40 p-8 lg:p-12 shadow-warm"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -244,7 +244,7 @@ export function ServicesGrid() {
               />
             </div>
           </div>
-        </motion.div>
+        </m.div>
 
       </div>
     </section>

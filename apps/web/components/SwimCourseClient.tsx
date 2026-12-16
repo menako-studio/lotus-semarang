@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useLanguage } from "@/components/LanguageContext";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
@@ -183,7 +183,7 @@ export function SwimCourseClient() {
       <section className="section-pad bg-white">
         <div className="container-wellness">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
-            <motion.div
+            <m.div
               className="lg:col-span-6 relative aspect-[4/3] rounded-[3.5rem] overflow-hidden shadow-warm-lg img-zoom"
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -198,8 +198,8 @@ export function SwimCourseClient() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 quality={85}
               />
-            </motion.div>
-            <motion.div
+            </m.div>
+            <m.div
               className="lg:col-span-6 flex flex-col gap-6"
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -229,7 +229,7 @@ export function SwimCourseClient() {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -237,7 +237,7 @@ export function SwimCourseClient() {
       {/* Purposes Grid: Untuk Berbagai Tujuan (Without photos as requested by client) */}
       <section className="section-pad bg-cream-warm/40 border-t border-espresso/5">
         <div className="container-wellness">
-          <motion.div
+          <m.div
             className="text-center max-w-xl mx-auto mb-16"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -250,10 +250,10 @@ export function SwimCourseClient() {
             <h2 className="font-display font-black text-espresso text-3xl md:text-5xl leading-tight">
               {language === "id" ? "Untuk Berbagai Tujuan" : "For Diverse Goals"}
             </h2>
-          </motion.div>
+          </m.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {purposes.map((p, i) => (
-              <motion.div
+              <m.div
                 key={i}
                 className={`${p.bg} rounded-[2rem] p-7 flex flex-col gap-3.5 shadow-warm hover:-translate-y-1.5 transition-all duration-300`}
                 initial={{ opacity: 0, y: 24 }}
@@ -267,7 +267,7 @@ export function SwimCourseClient() {
                 <p className="font-sans text-espresso/75 text-sm leading-relaxed">
                   {p.desc}
                 </p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
 

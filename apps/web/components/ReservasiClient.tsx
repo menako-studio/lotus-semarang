@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { ChevronRight, ChevronLeft, CheckCircle2, Send, Sparkles, Waves, Activity, LifeBuoy } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { trackBookingStep, trackWhatsAppLead, trackServiceClick } from "@/lib/analytics";
@@ -236,7 +236,7 @@ ${t("bookingFlow.waMessage.outro")}`;
             <AnimatePresence mode="wait" initial={false}>
               {/* STEP 1: PILIH LAYANAN */}
               {step === 1 && (
-                <motion.div key="step1" className="flex flex-col gap-6" {...stepMotion}>
+                <m.div key="step1" className="flex flex-col gap-6" {...stepMotion}>
                   <h2 ref={headingRef} tabIndex={-1} className={stepHeadingCls}>
                     {t("bookingFlow.step1Title")}
                   </h2>
@@ -258,12 +258,12 @@ ${t("bookingFlow.waMessage.outro")}`;
                       </button>
                     ))}
                   </div>
-                </motion.div>
+                </m.div>
               )}
 
               {/* STEP 2: DETAIL WAKTU */}
               {step === 2 && (
-                <motion.div key="step2" className="flex flex-col gap-6" {...stepMotion}>
+                <m.div key="step2" className="flex flex-col gap-6" {...stepMotion}>
                   <h2 ref={headingRef} tabIndex={-1} className={stepHeadingCls}>
                     {t("bookingFlow.step2Title")}
                   </h2>
@@ -331,12 +331,12 @@ ${t("bookingFlow.waMessage.outro")}`;
                       {t("bookingFlow.next")} <ChevronRight aria-hidden="true" size={16} />
                     </button>
                   </div>
-                </motion.div>
+                </m.div>
               )}
 
               {/* STEP 3: DATA PASIEN (same fields as the contact form) */}
               {step === 3 && (
-                <motion.div key="step3" className="flex flex-col gap-6" {...stepMotion}>
+                <m.div key="step3" className="flex flex-col gap-6" {...stepMotion}>
                   <h2 ref={headingRef} tabIndex={-1} className={stepHeadingCls}>
                     {t("bookingFlow.step3Title")}
                   </h2>
@@ -447,12 +447,12 @@ ${t("bookingFlow.waMessage.outro")}`;
                       {t("bookingFlow.next")} <ChevronRight aria-hidden="true" size={16} />
                     </button>
                   </div>
-                </motion.div>
+                </m.div>
               )}
 
               {/* STEP 4: KONFIRMASI */}
               {step === 4 && (
-                <motion.div key="step4" className="flex flex-col gap-6 text-center" {...stepMotion}>
+                <m.div key="step4" className="flex flex-col gap-6 text-center" {...stepMotion}>
                   <div className="w-16 h-16 rounded-full bg-sage-soft text-forest flex items-center justify-center mx-auto mb-2 border border-sage/30">
                     <CheckCircle2 aria-hidden="true" size={32} />
                   </div>
@@ -508,7 +508,7 @@ ${t("bookingFlow.waMessage.outro")}`;
                       {t("bookingFlow.sendWhatsApp")}
                     </button>
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>

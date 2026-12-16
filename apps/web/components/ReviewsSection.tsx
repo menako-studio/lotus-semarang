@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Quote } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 
@@ -21,7 +21,7 @@ export function ReviewsSection() {
     <section className="section-pad bg-sand-soft/20 border-t border-espresso/5">
       <div className="container-wellness">
         {/* Header */}
-        <motion.div
+        <m.div
           className="text-center max-w-2xl mx-auto mb-14 lg:mb-18"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -37,7 +37,7 @@ export function ReviewsSection() {
           <p className="font-sans text-base leading-relaxed text-espresso/75 md:text-lg">
             {t("reviews.desc")}
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Stories Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-start">
@@ -47,7 +47,7 @@ export function ReviewsSection() {
               "bg-sand-soft text-espresso/80 border-espresso/10";
 
             return (
-              <motion.div
+              <m.div
                 key={idx}
                 className={`bg-white rounded-[2rem] p-7 md:p-8 border border-espresso/5 shadow-warm hover:shadow-warm-lg transition-all duration-300 flex flex-col justify-between ${
                   idx === 0 ? "lg:col-span-2" : idx === 3 ? "lg:col-span-2" : ""
@@ -88,7 +88,7 @@ export function ReviewsSection() {
                     </p>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
         </div>

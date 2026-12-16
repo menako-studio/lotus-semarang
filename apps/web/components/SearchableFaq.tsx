@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Search, HelpCircle, ChevronDown } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { trackFaqToggle } from "@/lib/analytics";
@@ -42,7 +42,7 @@ export function SearchableFaq() {
       <div className="container-wellness max-w-4xl">
         
         {/* Header */}
-        <motion.div
+        <m.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -55,10 +55,10 @@ export function SearchableFaq() {
           <h2 className="font-display font-black text-espresso text-3xl md:text-5xl leading-tight">
             {t("faq.title")}
           </h2>
-        </motion.div>
+        </m.div>
 
         {/* Search Bar */}
-        <motion.div
+        <m.div
           className="relative mb-8 max-w-xl mx-auto shadow-warm rounded-2xl overflow-hidden border border-espresso/5"
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -74,10 +74,10 @@ export function SearchableFaq() {
             className="w-full bg-white px-6 py-4.5 pl-12 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-blush text-espresso placeholder:text-espresso/60"
           />
           <Search size={18} aria-hidden="true" className="absolute left-4.5 top-1/2 -translate-y-1/2 text-espresso/75" />
-        </motion.div>
+        </m.div>
 
         {/* Category Filters */}
-        <motion.div
+        <m.div
           className="flex flex-wrap gap-2 justify-center mb-10"
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -99,7 +99,7 @@ export function SearchableFaq() {
               {cat.label}
             </button>
           ))}
-        </motion.div>
+        </m.div>
 
         {/* FAQ Accordion List
          * Native <details>: every answer is in the server HTML (indexable),

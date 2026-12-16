@@ -23,7 +23,7 @@ export default function FisioterapiPage() {
     "@graph": [
       breadcrumbJsonLd([
         { name: "Beranda", path: "/" },
-        { name: "Layanan", path: "/#layanan" },
+        { name: "Layanan", path: "/layanan" },
         { name: "Fisioterapi Semarang", path: "/layanan/fisioterapi" },
       ]),
       {

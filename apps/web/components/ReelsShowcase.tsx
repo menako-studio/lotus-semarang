@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Play, X, Instagram, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { Modal } from "@/components/Modal";
@@ -51,7 +51,7 @@ export function ReelsShowcase() {
       <div className="container-wellness">
         
         {/* Header */}
-        <motion.div
+        <m.div
           className="mx-auto mb-12 max-w-xl text-center"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -67,12 +67,12 @@ export function ReelsShowcase() {
           <p className="mt-3 font-sans text-base leading-relaxed text-espresso/75">
             {t("reels.desc")}
           </p>
-        </motion.div>
+        </m.div>
 
         {/* 4 Reels Responsive Grid */}
         <div className={`flex overflow-x-auto gap-5 pb-6 scrollbar-hide snap-x snap-mandatory md:grid md:pb-0 md:gap-6 mx-auto md:overflow-visible ${GRID_BY_COUNT[reels.length] ?? GRID_BY_COUNT[4]}`}>
           {reels.map((reel, idx) => (
-            <motion.button
+            <m.button
               type="button"
               key={reel.id}
               aria-label={`${t("a11y.playVideo")}: ${reel.title}`}
@@ -116,7 +116,7 @@ export function ReelsShowcase() {
                   {reel.title}
                 </h3>
               </div>
-            </motion.button>
+            </m.button>
           ))}
         </div>
 

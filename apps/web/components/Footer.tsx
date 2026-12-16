@@ -17,6 +17,7 @@ export function Footer() {
     { label: t("services.fisioterapi.name"), href: "/layanan/fisioterapi" },
     { label: t("services.swimCourse.name"), href: "/layanan/swim-course" },
     { label: t("navbar.tentangKami"), href: "/tentang-kami" },
+    { label: t("footer.allServices"), href: "/layanan" },
   ];
 
   return (

@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { m } from "framer-motion";
 import { MapPin, Clock, Phone, Instagram, CheckCircle2, MessageSquare, Send, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { trackWhatsAppLead, trackDirectContact } from "@/lib/analytics";
@@ -15,6 +15,14 @@ export function ContactSection() {
     pesan: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  // Google Maps is a heavy third-party script: load it only when the visitor asks.
+  const [mapLoaded, setMapLoaded] = useState(false);
+  const mapRef = useRef<HTMLDivElement>(null);
+  // The "Show map" button disappears once the map loads; move focus to the map
+  // container so keyboard and screen-reader users are not dropped to <body>.
+  useEffect(() => {
+    if (mapLoaded) mapRef.current?.focus();
+  }, [mapLoaded]);
   const [errors, setErrors] = useState<{ nama?: string; usia?: string }>({});
   const namaRef = useRef<HTMLInputElement>(null);
   const usiaRef = useRef<HTMLInputElement>(null);
@@ -62,7 +70,7 @@ export function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           
           {/* Left Column: Form (7 cols) */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -219,10 +227,10 @@ export function ContactSection() {
                 </button>
               </div>
             )}
-          </motion.div>
+          </m.div>
 
           {/* Right Column: Info & Map Embed (5 cols) */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -330,20 +338,34 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* Google Maps Embed Card */}
-            <div className="bg-white rounded-3xl p-3 border border-sage/20 shadow-sm overflow-hidden">
-              <iframe
-                title="Lokasi Lotus Semarang"
-                src="https://maps.google.com/maps?q=Lotus+Semarang+Jl+Pamularsih+No+90&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                width="100%"
-                height="220"
-                style={{ border: 0, borderRadius: "1rem" }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+            {/* Map: facade, the Google Maps iframe loads only on request */}
+            <div ref={mapRef} tabIndex={-1} className="bg-white rounded-3xl p-3 border border-sage/20 shadow-sm overflow-hidden focus:outline-none">
+              {mapLoaded ? (
+                <iframe
+                  title="Lokasi Lotus Semarang"
+                  src="https://maps.google.com/maps?q=Lotus+Semarang+Jl+Pamularsih+No+90&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  width="100%"
+                  height="220"
+                  style={{ border: 0, borderRadius: "1rem" }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              ) : (
+                <div className="flex h-[220px] flex-col items-center justify-center gap-4 rounded-2xl bg-sage-soft/60 px-6 text-center">
+                  <MapPin aria-hidden="true" size={28} className="text-forest" />
+                  <p className="font-sans text-sm text-forest/80">{t("contact.addressVal")}</p>
+                  <button
+                    type="button"
+                    onClick={() => setMapLoaded(true)}
+                    className="min-h-11 rounded-full border border-forest/30 bg-white px-5 font-sans text-sm font-semibold text-forest hover:border-forest"
+                  >
+                    {t("contact.showMap")}
+                  </button>
+                </div>
+              )}
             </div>
-          </motion.div>
+          </m.div>
 
         </div>
       </div>
