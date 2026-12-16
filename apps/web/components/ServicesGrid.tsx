@@ -57,6 +57,7 @@ export function ServicesGrid() {
     },
   ];
 
+  const swimBadges: string[] = t("services.swimCourse.badges") || [];
   const swimCourse = {
     desc: t("services.swimCourse.desc"),
     cta: t("services.swimCourse.cta") || t("services.learnMore"),
@@ -191,14 +192,11 @@ export function ServicesGrid() {
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 flex flex-col gap-4">
-              <span className="tag-pill bg-sand text-espresso font-bold text-xs uppercase tracking-wider w-fit">
-                Swim Course
-              </span>
               <h3 className="font-display font-black text-espresso text-2xl lg:text-3xl leading-tight">
-                Swim Course
+                {t("services.swimCourse.title")}
               </h3>
               <p className="font-sans font-semibold text-espresso/80 text-base md:text-lg">
-                {language === "en" ? "Private swimming for children, adults, to seniors" : "Renang privat untuk anak, dewasa, hingga lansia"}
+                {t("services.swimCourse.tagline")}
               </p>
               <p className="font-sans text-espresso/75 text-sm md:text-base leading-relaxed">
                 {swimCourse.desc}
@@ -208,15 +206,15 @@ export function ServicesGrid() {
               <div className="flex flex-wrap gap-2.5 pt-1 pb-2">
                 <span className="inline-flex items-center gap-1.5 bg-white/90 border border-sand/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-espresso shadow-sm">
                   <Waves aria-hidden="true" size={13} className="text-[#2F9FC9]" />
-                  {language === "en" ? "Private pool" : "Kolam privat"}
+                  {swimBadges[0]}
                 </span>
                 <span className="inline-flex items-center gap-1.5 bg-white/90 border border-sand/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-espresso shadow-sm">
                   <UserCheck aria-hidden="true" size={13} className="text-[#2F9FC9]" />
-                  {language === "en" ? "Children, adults, seniors" : "Anak, dewasa, lansia"}
+                  {swimBadges[1]}
                 </span>
                 <span className="inline-flex items-center gap-1.5 bg-white/90 border border-sand/60 px-3.5 py-1.5 rounded-full text-xs font-bold text-espresso shadow-sm">
                   <Award aria-hidden="true" size={13} className="text-[#2F9FC9]" />
-                  {language === "en" ? "Experienced instructors" : "Instruktur berpengalaman"}
+                  {swimBadges[2]}
                 </span>
               </div>
 
